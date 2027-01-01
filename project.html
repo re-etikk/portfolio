@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study — Ritik Kumar</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-nav site-nav--light" id="siteNav">
+    <div class="site-nav__inner">
+      <a href="index.html" class="nav-brand">Ritik<sup>®</sup></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="index.html#work" aria-current="page">Work</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <button type="button" class="nav-menu-btn" id="menuOpenBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true" role="dialog" aria-label="Site navigation">
+    <div class="menu-overlay__top">
+      <a href="index.html" class="nav-brand">Ritik<sup>®</sup></a>
+      <button type="button" class="menu-close-btn" id="menuCloseBtn" aria-label="Close menu">Close ×</button>
+    </div>
+    <nav class="menu-overlay__nav">
+      <a class="menu-overlay__link" href="index.html">Home <span class="plus-mark">+</span></a>
+      <a class="menu-overlay__link" href="about.html">About <span class="plus-mark">+</span></a>
+      <a class="menu-overlay__link" href="index.html#work">Work <span class="plus-mark">+</span></a>
+      <a class="menu-overlay__link" href="index.html#services">Services <span class="plus-mark">+</span></a>
+      <a class="menu-overlay__link" href="index.html#contact">Contact <span class="plus-mark">+</span></a>
+      <a class="menu-overlay__link" href="resume.html">Resume <span class="plus-mark">+</span></a>
+    </nav>
+    <div class="menu-overlay__foot">
+      <span>ritik45chaurasia@gmail.com · Noida, India</span>
+    </div>
+  </div>
+
+  <main id="caseStudyRoot">
+    <section class="subpage-hero">
+      <div class="container">
+        <a href="index.html#work" class="btn-ghost" style="margin-bottom:28px;">← Back to Projects</a>
+        <div>
+          <span class="tag-pill" id="caseCat" style="margin-bottom:16px;">Case Study</span>
+          <h1 class="display-xl" id="caseTitle" style="font-size:clamp(2.6rem,7vw,5.4rem);">Tuffin</h1>
+          <p id="caseSubtitle" style="font-size:1.15rem;color:var(--ink-secondary);margin:12px 0 0;">Daily Mess &amp; Tiffin Marketplace</p>
+        </div>
+
+        <div id="caseCover" class="case-hero-media cover-tuffin"></div>
+      </div>
+    </section>
+
+    <section class="section-pad" style="padding-top:24px;">
+      <div class="container">
+        <div class="case-meta-grid">
+          <div class="case-meta-item"><small>Role</small><strong id="caseRole">Full-Stack Builder</strong></div>
+          <div class="case-meta-item"><small>Year</small><strong id="caseYear">2026</strong></div>
+          <div class="case-meta-item"><small>Category</small><strong id="casePrimaryCat">Full-Stack</strong></div>
+          <div class="case-meta-item"><small>Status</small><strong id="caseStatus">Live Production</strong></div>
+        </div>
+
+        <div class="case-layout">
+          <div>
+            <div class="case-block">
+              <h2>Overview</h2>
+              <div id="caseOverview"></div>
+            </div>
+            <div class="case-block">
+              <h2>The Problem</h2>
+              <p id="caseChallenge"></p>
+            </div>
+            <div class="case-block">
+              <h2>Key Engineering Decisions</h2>
+              <ul class="case-bullets" id="caseSolution"></ul>
+            </div>
+            <div class="case-block">
+              <h2>Project Highlights</h2>
+              <div id="caseMetrics" style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;"></div>
+            </div>
+          </div>
+
+          <aside class="case-sidebar">
+            <h3>Tech Stack</h3>
+            <div class="pill-list" id="caseStack"></div>
+            <h3>Links &amp; Code</h3>
+            <div class="link-stack" id="caseLinks"></div>
+          </aside>
+        </div>
+
+        <a id="nextProjectLink" href="project.html?id=redo" class="stat-row-card" style="margin-top:48px;grid-template-columns:1fr auto;">
+          <div>
+            <span style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--orange);">Next Project</span>
+            <div id="nextProjectName" style="font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;letter-spacing:-0.03em;margin-top:4px;">ReDo Smart Logistics</div>
+            <span id="nextProjectCat" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-muted);">Mobile &amp; Full-Stack</span>
+          </div>
+          <span class="btn-action" style="pointer-events:none;">
+            Open
+            <span class="btn-sq">↗</span>
+          </span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="footer-bottom">
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="index.html#work">Work</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Profiles</h5>
+          <ul>
+            <li><a href="https://github.com/re-etikk" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+            <li><a href="https://linkedin.com/in/reetikk" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="https://leetcode.com/u/reetikk/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a></li>
+            <li><a href="https://www.geeksforgeeks.org/profile/user_qt6ayqxoq4n" target="_blank" rel="noopener noreferrer">GeeksforGeeks ↗</a></li>
+          </ul>
+        </div>
+        <div class="footer-wordmark" aria-hidden="true">Ritik<sup>®</sup></div>
+      </div>
+    </div>
+    <div class="footer-legal">© 2026 Ritik Kumar · B.Tech in Information Technology (IT), JSSATE Noida · Demo Preview</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

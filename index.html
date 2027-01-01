@@ -1,425 +1,867 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ritik Kumar — 3D Interactive Studio Portfolio. B.Tech in Information Technology @ JSSATE Noida. Builder of Tuffin (thali.store), ReDo Smart Logistics, and AI Vision systems.">
-    <meta name="theme-color" content="#f3efe7">
-    <title>Ritik Kumar — Product Engineer &amp; 3D Creative Studio</title>
-    <link rel="icon" type="image/png" href="favicon.png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="styles/studio.css">
-
-    <!-- Three.js PBR + Lenis + Full GSAP 3.15.1 Bonus Plugin Suite -->
-    <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Flip.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrambleTextPlugin.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollToPlugin.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/MorphSVGPlugin.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Draggable.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Observer.min.js" defer></script>
-    <script src="scripts/data.js" defer></script>
-    <script src="scripts/scene3d.js" defer></script>
-    <script src="scripts/engine.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ritik Kumar — ML, Deep Learning &amp; Full-Stack Portfolio</title>
+  <meta name="description" content="Ritik Kumar — B.Tech Information Technology (IT) student at JSSATE Noida focused on Machine Learning, Deep Learning, Neural Networks, Computer Vision, and full-stack product engineering.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <!-- Ambient Three.js PBR 3D Studio Canvas -->
-    <canvas id="studio-webgl" aria-hidden="true"></canvas>
 
-    <!-- Scroll Progress -->
-    <div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="view-cursor" id="viewCursor" aria-hidden="true">View ↗</div>
 
-    <!-- Kinetic Route Transition Curtain -->
-    <div class="route-curtain" aria-hidden="true">
-        <div class="route-layer route-layer-cobalt"></div>
-        <div class="route-layer route-layer-ink"><div class="route-word" id="routeWord">Studio Home</div></div>
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-nav" id="siteNav">
+    <div class="site-nav__inner">
+      <a href="index.html" class="nav-brand">Ritik<sup>®</sup></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#top" aria-current="page">Home</a>
+        <a href="#services">Focus</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Projects</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="nav-right">
+        <a href="#contact" class="nav-cta-pill">Let's Talk ↗</a>
+        <button type="button" class="nav-menu-btn" id="menuOpenBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- Contextual Cursor -->
-    <div class="studio-cursor" id="studioCursor" aria-hidden="true"><span id="cursorText">OPEN</span></div>
+  <!-- ============ FULLSCREEN DARK MENU OVERLAY ============ -->
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true" role="dialog" aria-label="Site navigation">
+    <div class="menu-overlay__top">
+      <a href="index.html" class="nav-brand">Ritik<sup>®</sup></a>
+      <button type="button" class="menu-close-btn" id="menuCloseBtn" aria-label="Close menu">Close ×</button>
+    </div>
+    <nav class="menu-overlay__nav" aria-label="Full navigation">
+      <a class="menu-overlay__link" href="#top">Home <span class="plus-mark">+</span></a>
+      <a class="menu-overlay__link" href="#skills">Skills <span class="plus-mark">+</span></a>
+      <a class="menu-overlay__link" href="#work">Projects <span class="plus-mark">+</span></a>
+      <a class="menu-overlay__link" href="about.html">About <span class="plus-mark">+</span></a>
+      <a class="menu-overlay__link" href="#achievements">Achievements <span class="plus-mark">+</span></a>
+      <a class="menu-overlay__link" href="#contact">Contact <span class="plus-mark">+</span></a>
+      <a class="menu-overlay__link" href="resume.html">Resume <span class="plus-mark">+</span></a>
+    </nav>
+    <div class="menu-overlay__foot">
+      <span>ritik45chaurasia@gmail.com · Noida, India</span>
+      <div class="menu-overlay__socials">
+        <a href="https://github.com/re-etikk" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://linkedin.com/in/reetikk" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://leetcode.com/u/reetikk/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a>
+        <a href="https://www.geeksforgeeks.org/profile/user_qt6ayqxoq4n" target="_blank" rel="noopener noreferrer">GeeksforGeeks ↗</a>
+      </div>
+    </div>
+  </div>
 
-    <!-- Floating Porcelain Navigation Dock -->
-    <header class="dock-header">
-        <div class="dock-inner">
-            <a href="index.html" class="dock-pill dock-brand">
-                <span class="brand-monogram">RK</span>
-                <span>Ritik Kumar</span>
-            </a>
+  <main id="top">
 
-            <nav class="dock-pill dock-nav-wrap" aria-label="Main navigation">
-                <ul class="dock-nav">
-                    <li><a href="index.html" class="active">Home</a></li>
-                    <li><a href="work.html">Work</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="playground.html">3D Lab</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
+    <!-- ============ 1. EDITORIAL IVORY HERO ============ -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <span class="hero-eyebrow hero-in">
+          <span class="live-dot" aria-hidden="true"></span>
+          Ritik Kumar · Noida, India
+        </span>
 
-            <div class="dock-pill">
-                <span class="dock-status"><span class="live-dot"></span> <span id="istClock">NOIDA · IST</span></span>
-                <a href="contact.html" class="dock-cta mag">Let’s Talk</a>
+        <h1 class="hero-headline hero-in">
+          Machine learning,<br><em>engineered for impact<span class="accent-dot">.</span></em>
+        </h1>
+
+        <p class="hero-sub hero-in">
+          B.Tech in Information Technology (IT), JSSATE Noida. Focused on Deep Learning, Neural Networks, and Computer Vision — shipped end to end with FastAPI, React, and Flutter.
+        </p>
+
+        <div class="hero-ctas hero-in">
+          <a href="#work" class="btn-pill btn-pill--dark magnetic">View live projects →</a>
+          <a href="resume.html" class="btn-pill btn-pill--outline magnetic">Curriculum Vitae</a>
+        </div>
+
+        <div class="hero-stage">
+          <!-- Delicate animated connector arcs -->
+          <svg class="hero-connector-svg" viewBox="0 0 1180 460" fill="none" aria-hidden="true">
+            <path class="draw-arc" d="M115 160 C 120 330, 260 355, 360 310" stroke="rgba(17,17,16,0.14)" stroke-width="1.2" stroke-linecap="round"/>
+            <path class="draw-arc" d="M1065 190 C 1055 340, 910 360, 815 305" stroke="rgba(17,17,16,0.14)" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Left Floating ML Card -->
+          <div class="hero-orbit-card hero-orbit-card--left float-slow" data-parallax="-28">
+            <div class="hero-orbit-card__icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><line x1="12" y1="7" x2="5" y2="17"/><line x1="12" y1="7" x2="19" y2="17"/><line x1="7" y1="19" x2="17" y2="19"/></svg>
             </div>
+            <h3>Neural Architecture</h3>
+            <p>CNN pipelines with BatchNorm, Dropout &amp; LR decay — 94% validation accuracy.</p>
+          </div>
 
-            <button class="mob-menu-trigger" id="mobOpen" type="button" aria-label="Open navigation">
-                <i class="fas fa-bars"></i>
+          <!-- Center Extracted Portrait Visual -->
+          <div class="hero-portrait-frame">
+            <img src="assets/hero-mindly-enhanced.png" alt="Monochrome upward portrait surrounded by floating cards" class="hero-main-img" fetchpriority="high">
+          </div>
+
+          <!-- Right Floating Systems Card -->
+          <div class="hero-orbit-card hero-orbit-card--right float-slow-alt" data-parallax="26">
+            <div class="hero-orbit-card__icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Production Prototypes</h3>
+            <p>Interactive live builds including ReDo Logistics and Tuffin (thali.store).</p>
+          </div>
+
+          <!-- Bottom-left quick profile strip -->
+          <div class="hero-corner-left">
+            <small>150+ C++ DSA · Open to Internships</small>
+            <div class="hero-mini-links">
+              <a href="https://github.com/re-etikk" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://linkedin.com/in/reetikk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://leetcode.com/u/reetikk/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+            </div>
+          </div>
+
+          <!-- Bottom-right rotating circular emblem -->
+          <div class="hero-stamp" aria-hidden="true">
+            <svg class="ring-text" viewBox="0 0 120 120">
+              <defs>
+                <path id="stampCircle" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
+              </defs>
+              <text fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="2.8">
+                <textPath href="#stampCircle">ML • DEEP LEARNING • NEURAL •</textPath>
+              </text>
+            </svg>
+            <svg class="stamp-core" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. MARQUEE ============ -->
+    <section class="trust-strip" aria-label="Core technologies and hackathons">
+      <div class="container trust-strip__inner">
+        <div class="trust-strip__label">Stack &amp;<br>Recognition</div>
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            <span class="marquee-item"><span class="m-dot"></span>TensorFlow &amp; Keras</span>
+            <span class="marquee-item"><span class="m-dot"></span>PyTorch Fundamentals</span>
+            <span class="marquee-item"><span class="m-dot"></span>YOLO Computer Vision</span>
+            <span class="marquee-item"><span class="m-dot"></span>Smart India Hackathon 2026</span>
+            <span class="marquee-item"><span class="m-dot"></span>IIIT Delhi Top 60 / 132</span>
+            <span class="marquee-item"><span class="m-dot"></span>ISRO Antriksh Hackathon</span>
+            <span class="marquee-item"><span class="m-dot"></span>IBM Certified</span>
+            <span class="marquee-item"><span class="m-dot"></span>FastAPI · React · Flutter</span>
+            <span class="marquee-item" aria-hidden="true"><span class="m-dot"></span>TensorFlow &amp; Keras</span>
+            <span class="marquee-item" aria-hidden="true"><span class="m-dot"></span>PyTorch Fundamentals</span>
+            <span class="marquee-item" aria-hidden="true"><span class="m-dot"></span>YOLO Computer Vision</span>
+            <span class="marquee-item" aria-hidden="true"><span class="m-dot"></span>Smart India Hackathon 2026</span>
+            <span class="marquee-item" aria-hidden="true"><span class="m-dot"></span>IIIT Delhi Top 60 / 132</span>
+            <span class="marquee-item" aria-hidden="true"><span class="m-dot"></span>ISRO Antriksh Hackathon</span>
+            <span class="marquee-item" aria-hidden="true"><span class="m-dot"></span>IBM Certified</span>
+            <span class="marquee-item" aria-hidden="true"><span class="m-dot"></span>FastAPI · React · Flutter</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. IMPACT + COUNT-UP METRICS ============ -->
+    <section class="section-pad" id="impact">
+      <div class="container">
+        <div class="impact-header">
+          <div class="impact-title-wrap">
+            <span class="tag-pill">
+              <svg class="dot-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+              Applied Intelligence
+            </span>
+            <h2 class="scrub-headline">
+              Training models <span class="tone-muted">&amp; shipping real software</span>
+            </h2>
+          </div>
+          <svg class="impact-star" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <line x1="50" y1="6" x2="50" y2="94"/>
+            <line x1="6" y1="50" x2="94" y2="50"/>
+            <line x1="19" y1="19" x2="81" y2="81"/>
+            <line x1="81" y1="19" x2="19" y2="81"/>
+          </svg>
+        </div>
+
+        <div class="impact-grid">
+          <div>
+            <p class="impact-lead" data-reveal>
+              I am pursuing a <strong>B.Tech in Information Technology (IT)</strong> at JSS Academy of Technical Education (JSSATE), Noida (2025–2029). Most of my learning and experimentation goes into <strong>Machine Learning, Deep Learning, Neural Networks, and Computer Vision</strong> — backed by enough full-stack and backend engineering to turn models into working web and mobile products.
+            </p>
+            <p class="impact-lead" data-reveal style="margin-bottom:0;">
+              Whether it is tuning a Conv2D pipeline in Keras, running real-time YOLO distraction detection in Chrome, or leading a hackathon team through SIH 2026 and IIIT Delhi Product-a-Thon, I care about measurable outputs over buzzwords.
+            </p>
+          </div>
+
+          <div class="stats-grid-4">
+            <div class="stat-card" data-reveal>
+              <div class="stat-card__num" data-count="94" data-suffix="%">94%</div>
+              <div class="stat-card__label">CNN Val Accuracy</div>
+              <p class="stat-card__desc">TensorFlow/Keras with BatchNorm, Dropout &amp; LR decay.</p>
+            </div>
+            <div class="stat-card" data-reveal>
+              <div class="stat-card__num" data-count="150" data-suffix="+">150+</div>
+              <div class="stat-card__label">DSA Problems</div>
+              <p class="stat-card__desc">C++ problem solving on LeetCode &amp; GeeksforGeeks.</p>
+            </div>
+            <div class="stat-card" data-reveal>
+              <div class="stat-card__num">Top 60</div>
+              <div class="stat-card__label">IIIT Delhi / 132</div>
+              <p class="stat-card__desc">Team Leader for ReDo Smart Logistics Product-a-Thon.</p>
+            </div>
+            <div class="stat-card" data-reveal>
+              <div class="stat-card__num" data-count="5" data-suffix="+">5+</div>
+              <div class="stat-card__label">Shipped Projects</div>
+              <p class="stat-card__desc">ML pipelines, YOLO extension, live logistics &amp; mess apps.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. CORE FOCUS — STACKING STICKY CARDS (ML/DL FIRST) ============ -->
+    <section class="section-pad services-section" id="services">
+      <div class="container">
+        <div class="services-intro">
+          <span class="tag-pill">
+            <svg class="dot-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+            Core Focus
+          </span>
+          <h2 class="scrub-headline">
+            Where I spend <span class="tone-muted">most of my hours</span>
+          </h2>
+        </div>
+
+        <div class="services-stack">
+          <article class="service-card is-featured" style="--stack-i: 0;">
+            <div>
+              <span class="service-card__num">001 · Primary Focus</span>
+              <h3 class="service-card__title">Deep Learning &amp;<br>Neural Networks</h3>
+            </div>
+            <div class="service-card__right">
+              <p class="service-card__copy">Building and regularizing convolutional and dense neural architectures — understanding backpropagation, activation choices, BatchNorm, Dropout, and optimizer schedules so models generalize instead of memorizing.</p>
+              <div class="chip-grid">
+                <span class="chip chip--accent">TensorFlow</span>
+                <span class="chip chip--accent">Keras</span>
+                <span class="chip chip--accent">PyTorch (Core)</span>
+                <span class="chip">Conv2D / CNN</span>
+                <span class="chip">BatchNorm</span>
+                <span class="chip">Dropout</span>
+                <span class="chip">Adam + LR Decay</span>
+              </div>
+              <a href="project.html?id=cnn-classifier" class="btn-action">
+                See CNN Case Study
+                <span class="btn-sq" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="service-card" style="--stack-i: 1;">
+            <div>
+              <span class="service-card__num">002 · Primary Focus</span>
+              <h3 class="service-card__title">Machine Learning &amp;<br>Data Science</h3>
+            </div>
+            <div class="service-card__right">
+              <p class="service-card__copy">Cleaning raw datasets, running thorough exploratory analysis, engineering meaningful features, and benchmarking supervised and unsupervised models with clear evaluation metrics.</p>
+              <div class="chip-grid">
+                <span class="chip chip--accent">Python</span>
+                <span class="chip chip--accent">Scikit-learn</span>
+                <span class="chip">Pandas</span>
+                <span class="chip">NumPy</span>
+                <span class="chip">EDA</span>
+                <span class="chip">Feature Eng.</span>
+                <span class="chip">Matplotlib / Seaborn</span>
+              </div>
+              <a href="#skills" class="btn-action">
+                Full Skills Matrix
+                <span class="btn-sq" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="service-card" style="--stack-i: 2;">
+            <div>
+              <span class="service-card__num">003 · Applied AI</span>
+              <h3 class="service-card__title">Computer Vision &amp;<br>GenAI / LLMs</h3>
+            </div>
+            <div class="service-card__right">
+              <p class="service-card__copy">Shipping real-time object detection tools with YOLO alongside foundational work in Transformers, Hugging Face models, and structured prompt engineering.</p>
+              <div class="chip-grid">
+                <span class="chip chip--accent">YOLO Detection</span>
+                <span class="chip">OpenCV Basics</span>
+                <span class="chip">Transformers</span>
+                <span class="chip">Hugging Face</span>
+                <span class="chip">LLM Fundamentals</span>
+                <span class="chip">Prompt Engineering</span>
+              </div>
+              <a href="project.html?id=focusai" class="btn-action">
+                See FocusAI Build
+                <span class="btn-sq" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="service-card" style="--stack-i: 3;">
+            <div>
+              <span class="service-card__num">004 · Supporting</span>
+              <h3 class="service-card__title">Full-Stack &amp;<br>API Delivery</h3>
+            </div>
+            <div class="service-card__right">
+              <p class="service-card__copy">Just enough practical web, API, and Flutter engineering to take an idea from a notebook to a deployed, usable prototype with authentication, cloud storage, and clean UI.</p>
+              <div class="chip-grid">
+                <span class="chip">FastAPI</span>
+                <span class="chip">Pydantic</span>
+                <span class="chip">React / Vite</span>
+                <span class="chip">Flutter / Dart</span>
+                <span class="chip">Supabase</span>
+                <span class="chip">Firebase</span>
+                <span class="chip">REST APIs</span>
+              </div>
+              <a href="#work" class="btn-action">
+                Try Live Apps
+                <span class="btn-sq" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. DENSE 3x2 TECHNICAL SKILLS MATRIX ============ -->
+    <section class="section-pad skills-matrix-section" id="skills">
+      <div class="container">
+        <div class="skills-matrix-head">
+          <div>
+            <span class="tag-pill">
+              <svg class="dot-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+              Technical Stack
+            </span>
+            <h2 class="display-lg">Skills <span class="tone-muted">Matrix.</span></h2>
+          </div>
+          <p>Heavily weighted toward <strong>ML, Deep Learning &amp; Neural Networks</strong> — complemented by API, web, and mobile tooling to ship real demos.</p>
+        </div>
+
+        <div class="skills-matrix">
+          <div class="skill-domain" data-reveal>
+            <div>
+              <div class="skill-domain__top">
+                <span class="skill-domain__code">01</span>
+                <span class="skill-domain__badge">Primary Focus</span>
+              </div>
+              <h3>Deep Learning &amp; Neural Networks</h3>
+              <p>Designing, regularizing, and tuning neural architectures from first principles.</p>
+            </div>
+            <div class="chip-grid">
+              <span class="chip chip--accent">TensorFlow</span><span class="chip chip--accent">Keras</span><span class="chip chip--accent">PyTorch (Core)</span><span class="chip">CNN / Conv2D</span><span class="chip">BatchNorm</span><span class="chip">Dropout</span><span class="chip">MaxPooling</span><span class="chip">Backprop</span><span class="chip">Adam &amp; LR Decay</span>
+            </div>
+          </div>
+
+          <div class="skill-domain" data-reveal>
+            <div>
+              <div class="skill-domain__top">
+                <span class="skill-domain__code">02</span>
+                <span class="skill-domain__badge">Primary Focus</span>
+              </div>
+              <h3>Machine Learning &amp; Data Science</h3>
+              <p>End-to-end tabular pipelines from cleaning and EDA to cross-validated evaluation.</p>
+            </div>
+            <div class="chip-grid">
+              <span class="chip chip--accent">Python</span><span class="chip chip--accent">Scikit-learn</span><span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">EDA</span><span class="chip">Feature Eng.</span><span class="chip">Regression</span><span class="chip">Classification</span><span class="chip">Clustering</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Plotly</span>
+            </div>
+          </div>
+
+          <div class="skill-domain" data-reveal>
+            <div>
+              <div class="skill-domain__top">
+                <span class="skill-domain__code">03</span>
+                <span class="skill-domain__badge">Applied AI</span>
+              </div>
+              <h3>Computer Vision &amp; GenAI / LLMs</h3>
+              <p>Object detection paired with transformer concepts and prompt engineering.</p>
+            </div>
+            <div class="chip-grid">
+              <span class="chip chip--accent">YOLO Detection</span><span class="chip">OpenCV Basics</span><span class="chip">Real-Time Inference</span><span class="chip">Transformers</span><span class="chip">Hugging Face</span><span class="chip">LLM Fundamentals</span><span class="chip">Prompt Engineering</span>
+            </div>
+          </div>
+
+          <div class="skill-domain" data-reveal>
+            <div>
+              <div class="skill-domain__top">
+                <span class="skill-domain__code">04</span>
+                <span class="skill-domain__badge">Supporting</span>
+              </div>
+              <h3>Backend &amp; API Engineering</h3>
+              <p>Serving model endpoints and managing real auth, bookings, and cloud data.</p>
+            </div>
+            <div class="chip-grid">
+              <span class="chip">FastAPI</span><span class="chip">Pydantic</span><span class="chip">REST APIs</span><span class="chip">Node.js</span><span class="chip">Supabase</span><span class="chip">Firebase Auth</span><span class="chip">Cloud Firestore</span>
+            </div>
+          </div>
+
+          <div class="skill-domain" data-reveal>
+            <div>
+              <div class="skill-domain__top">
+                <span class="skill-domain__code">05</span>
+                <span class="skill-domain__badge">Supporting</span>
+              </div>
+              <h3>Web &amp; Mobile Apps</h3>
+              <p>Clean responsive dashboards and cross-platform companion apps for hackathons.</p>
+            </div>
+            <div class="chip-grid">
+              <span class="chip">React</span><span class="chip">Vite</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Maps API</span>
+            </div>
+          </div>
+
+          <div class="skill-domain" data-reveal>
+            <div>
+              <div class="skill-domain__top">
+                <span class="skill-domain__code">06</span>
+                <span class="skill-domain__badge">Foundation</span>
+              </div>
+              <h3>Languages &amp; DSA</h3>
+              <p>Consistent algorithmic practice and clean collaborative engineering workflows.</p>
+            </div>
+            <div class="chip-grid">
+              <span class="chip chip--accent">C++</span><span class="chip">Python</span><span class="chip">150+ DSA</span><span class="chip">Recursion / Backtracking</span><span class="chip">Git / GitHub</span><span class="chip">Jupyter</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. PROJECT SHOWCASE WITH LIVE INTERACTIVE EMBEDS ============ -->
+    <section class="section-pad projects-section" id="work">
+      <div class="container">
+        <div class="projects-top">
+          <div class="projects-top__left">
+            <span class="tag-pill">
+              <svg class="dot-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+              Live Showcase
+            </span>
+            <h2 class="display-lg">Live Demos &amp; <span class="tone-muted">Projects.</span></h2>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">ML &amp; DL</button>
+            <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false">Full-Stack</button>
+          </div>
+        </div>
+
+        <!-- Live Browser Previews (Interactive ReDo Owner + Customer, Real Capture Tuffin) -->
+        <div class="live-showcase-grid">
+          <article class="browser-card" data-reveal>
+            <div class="browser-chrome">
+              <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="browser-url">https://redo-trucks.vercel.app</span>
+              <div class="browser-actions">
+                <button type="button" class="browser-btn browser-btn--live" data-embed-toggle="https://redo-trucks.vercel.app/" data-target="redoOwnerFrame">Launch Live</button>
+                <a class="browser-btn" href="https://redo-trucks.vercel.app/" target="_blank" rel="noopener noreferrer">↗</a>
+              </div>
+            </div>
+            <div class="browser-viewport" id="redoOwnerFrame">
+              <div class="embed-loader" aria-hidden="true">
+                <span class="embed-spinner"></span>
+                <span class="embed-loader__label">Connecting to redo-trucks.vercel.app</span>
+                <span class="embed-loader__bar"><i></i></span>
+              </div>
+              <img src="assets/live-redo-owner.png" alt="ReDo Truck Owner Portal live screenshot" loading="lazy" class="preview-img">
+              <div class="browser-overlay-cta">
+                <button type="button" class="btn-pill btn-pill--dark" data-embed-toggle="https://redo-trucks.vercel.app/" data-target="redoOwnerFrame">Interact Live Here</button>
+              </div>
+            </div>
+            <div class="browser-meta">
+              <div>
+                <h3>ReDo — Truck Owner Portal</h3>
+                <p>Interactive live app · Click "Launch Live" to browse inside this page.</p>
+              </div>
+              <a href="project.html?id=redo" class="btn-ghost">Case Study</a>
+            </div>
+          </article>
+
+          <article class="browser-card" data-reveal>
+            <div class="browser-chrome">
+              <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="browser-url">https://redo-customer.vercel.app</span>
+              <div class="browser-actions">
+                <button type="button" class="browser-btn browser-btn--live" data-embed-toggle="https://redo-customer.vercel.app/" data-target="redoCustFrame">Launch Live</button>
+                <a class="browser-btn" href="https://redo-customer.vercel.app/" target="_blank" rel="noopener noreferrer">↗</a>
+              </div>
+            </div>
+            <div class="browser-viewport" id="redoCustFrame">
+              <div class="embed-loader" aria-hidden="true">
+                <span class="embed-spinner"></span>
+                <span class="embed-loader__label">Connecting to redo-customer.vercel.app</span>
+                <span class="embed-loader__bar"><i></i></span>
+              </div>
+              <img src="assets/live-redo-customer.png" alt="ReDo Customer App live screenshot" loading="lazy" class="preview-img">
+              <div class="browser-overlay-cta">
+                <button type="button" class="btn-pill btn-pill--dark" data-embed-toggle="https://redo-customer.vercel.app/" data-target="redoCustFrame">Interact Live Here</button>
+              </div>
+            </div>
+            <div class="browser-meta">
+              <div>
+                <h3>ReDo — Customer Booking App</h3>
+                <p>Interactive live app · Two-sided backhaul booking workflow (SIH 2026).</p>
+              </div>
+              <a href="project.html?id=redo" class="btn-ghost">Case Study</a>
+            </div>
+          </article>
+
+          <article class="browser-card browser-card--wide" data-reveal>
+            <div class="browser-chrome">
+              <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="browser-url">https://www.thali.store — Tuffin Marketplace</span>
+              <div class="browser-actions">
+                <span class="browser-btn" style="cursor:default;opacity:0.75;" title="thali.store blocks external iframes via X-Frame-Options: DENY">Direct Launch</span>
+                <a class="browser-btn browser-btn--live" href="https://www.thali.store/" target="_blank" rel="noopener noreferrer">Open Site ↗</a>
+              </div>
+            </div>
+            <div class="browser-viewport has-shimmer">
+              <img src="assets/live-thali.png" alt="Tuffin (thali.store) live website screenshot" loading="lazy" class="preview-img">
+            </div>
+            <div class="browser-meta">
+              <div>
+                <h3>Tuffin — Daily Mess &amp; Tiffin Marketplace</h3>
+                <p>Real captured snapshot — thali.store blocks external iframe embedding (X-Frame-Options: DENY), so click Open Site to interact live.</p>
+              </div>
+              <a href="project.html?id=tuffin" class="btn-ghost">Case Study</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Filterable ML / DL / Full-Stack Project Cards -->
+        <div class="projects-grid">
+          <a href="project.html?id=cnn-classifier" class="project-card" data-cat="ai" data-reveal>
+            <div class="project-card__media">
+              <div class="project-card__canvas cover-cnn">
+                <span class="project-card__badge">Deep Learning · 94%</span>
+                <div>
+                  <h3 class="cover-headline">CNN Classifier</h3>
+                  <p class="cover-desc">Conv2D, BatchNorm, MaxPool, Dropout &amp; Adam LR decay in TensorFlow/Keras.</p>
+                </div>
+                <div class="cover-ui-mock">
+                  <div class="mock-row"><strong>Val Accuracy</strong><span class="mock-pill">94.0%</span></div>
+                  <div class="mock-bar-bg"><div class="mock-bar-fill" style="width:94%;"></div></div>
+                  <div class="mock-row"><span>TF / Keras</span><span>Python</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-card__foot">
+              <span class="project-card__name">CNN Classifier</span>
+              <span class="project-card__cat">/Deep Learning</span>
+            </div>
+          </a>
+
+          <a href="project.html?id=focusai" class="project-card" data-cat="ai" data-reveal>
+            <div class="project-card__media">
+              <div class="project-card__canvas cover-focusai">
+                <span class="project-card__badge">YOLO · Computer Vision</span>
+                <div>
+                  <h3 class="cover-headline">FocusAI / Ninja</h3>
+                  <p class="cover-desc">Chrome extension running YOLO phone-distraction detection with alerts &amp; focus score.</p>
+                </div>
+                <div class="cover-ui-mock cover-ui-mock--dark">
+                  <div class="mock-row"><strong>Focus Session</strong><span class="mock-pill">YOLO Active</span></div>
+                  <div class="mock-bar-bg"><div class="mock-bar-fill" style="width:91%;"></div></div>
+                  <div class="mock-row"><span>Alerts &amp; Reports</span><span>Open Source</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-card__foot">
+              <span class="project-card__name">FocusAI / Ninja</span>
+              <span class="project-card__cat">/Computer Vision</span>
+            </div>
+          </a>
+
+          <a href="project.html?id=attendance" class="project-card" data-cat="fullstack" data-reveal>
+            <div class="project-card__media">
+              <div class="project-card__canvas cover-attendance">
+                <span class="project-card__badge">React + Firebase</span>
+                <div>
+                  <h3 class="cover-headline">Attendance App</h3>
+                  <p class="cover-desc">Cloud-synced attendance tracker with Firebase Auth, RBAC &amp; live Firestore records.</p>
+                </div>
+                <div class="cover-ui-mock">
+                  <div class="mock-row"><strong>Firestore Sync</strong><span class="mock-pill">RBAC</span></div>
+                  <div class="mock-bar-bg"><div class="mock-bar-fill" style="width:88%;"></div></div>
+                  <div class="mock-row"><span>React + Vite</span><span>Real-Time</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-card__foot">
+              <span class="project-card__name">Attendance App</span>
+              <span class="project-card__cat">/Full-Stack</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. DARK ACHIEVEMENTS BAND ============ -->
+    <section class="achievements-section" id="achievements">
+      <div class="container">
+        <div class="ach-header">
+          <span class="tag-pill tag-pill--dark">
+            <svg class="dot-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+            Honors &amp; Certs
+          </span>
+          <h2>Ritik<sup>®</sup><br>Achievements</h2>
+        </div>
+
+        <div class="ach-grid">
+          <article class="ach-item" data-reveal>
+            <div class="ach-item__icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
+            <div>
+              <h3 class="ach-item__title">IIIT Delhi IndustrySolve Idea-Thon &amp; Product-a-Thon</h3>
+              <div class="ach-meta-rows">
+                <div class="ach-meta-row"><span>Standing</span><strong>Top 60 / 132 Teams · Team Leader</strong></div>
+                <div class="ach-meta-row"><span>Project</span><strong>ReDo Smart Logistics</strong></div>
+                <div class="ach-meta-row"><span>Year</span><strong>2026</strong></div>
+              </div>
+              <a class="ach-link" href="https://drive.google.com/file/d/1jt8YXFsBbbV45o6xfm0nTkd8rgqeqCPN/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+            </div>
+          </article>
+
+          <article class="ach-item" data-reveal>
+            <div class="ach-item__icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
+            <div>
+              <h3 class="ach-item__title">IBM Certification &amp; Course Completion</h3>
+              <div class="ach-meta-rows">
+                <div class="ach-meta-row"><span>Type</span><strong>Verified Credential</strong></div>
+                <div class="ach-meta-row"><span>Issuer</span><strong>IBM</strong></div>
+                <div class="ach-meta-row"><span>Year</span><strong>2026</strong></div>
+              </div>
+              <a class="ach-link" href="https://drive.google.com/file/d/1TRQ4rlpsRAHYT0EpD-i-WnR19uPmDfe-/view?usp=drive_link" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+            </div>
+          </article>
+
+          <article class="ach-item" data-reveal>
+            <div class="ach-item__icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <div>
+              <h3 class="ach-item__title">ISRO Antriksh Hackathon 2026</h3>
+              <div class="ach-meta-rows">
+                <div class="ach-meta-row"><span>Role</span><strong>Team Member · Space Research</strong></div>
+                <div class="ach-meta-row"><span>Project</span><strong>Team Astra</strong></div>
+                <div class="ach-meta-row"><span>Year</span><strong>2026</strong></div>
+              </div>
+              <a class="ach-link" href="https://drive.google.com/file/d/1-YD_EDI2JSFbu_Aqwgno4XxtSEf3blee/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+            </div>
+          </article>
+
+          <article class="ach-item" data-reveal>
+            <div class="ach-item__icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div>
+              <h3 class="ach-item__title">Smart India Hackathon (SIH) 2026</h3>
+              <div class="ach-meta-rows">
+                <div class="ach-meta-row"><span>Team</span><strong>The Pandas</strong></div>
+                <div class="ach-meta-row"><span>Project</span><strong>ReDo Smart Logistics</strong></div>
+                <div class="ach-meta-row"><span>Year</span><strong>2026</strong></div>
+              </div>
+              <span class="ach-note">Participation certificate available on request</span>
+            </div>
+          </article>
+
+          <article class="ach-item" data-reveal>
+            <div class="ach-item__icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </div>
+            <div>
+              <h3 class="ach-item__title">IMPERIUM Intra-College MUN Delegate</h3>
+              <div class="ach-meta-rows">
+                <div class="ach-meta-row"><span>Organizer</span><strong>Impetus Student Society</strong></div>
+                <div class="ach-meta-row"><span>Date</span><strong>12 Sep 2026</strong></div>
+                <div class="ach-meta-row"><span>Track</span><strong>Debate &amp; Diplomacy</strong></div>
+              </div>
+              <a class="ach-link" href="https://drive.google.com/file/d/1MInIXs8aSXFTLg_Ll8RCIW3IK73CJRi4/view?usp=sharing" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+            </div>
+          </article>
+
+          <article class="ach-item" data-reveal>
+            <div class="ach-item__icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div>
+              <h3 class="ach-item__title">DSA &amp; Competitive Problem Solving</h3>
+              <div class="ach-meta-rows">
+                <div class="ach-meta-row"><span>Solved</span><strong>150+ Problems (C++)</strong></div>
+                <div class="ach-meta-row"><span>Platforms</span><strong>LeetCode &amp; GeeksforGeeks</strong></div>
+                <div class="ach-meta-row"><span>Handle</span><strong>@reetikk</strong></div>
+              </div>
+              <a class="ach-link" href="https://leetcode.com/u/reetikk/" target="_blank" rel="noopener noreferrer">View LeetCode ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. CONTACT BANNER ============ -->
+    <section class="contact-banner-section" id="contact">
+      <div class="container">
+        <div class="contact-banner">
+          <div class="contact-card">
+            <div class="contact-card__top">
+              <span>Ritik<sup>®</sup></span>
+              <span style="font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;opacity:0.9;">Direct Mail</span>
+            </div>
+            <div class="contact-card__body">
+              <h3>Reach Out to Me</h3>
+              <form id="contactForm" novalidate>
+                <div class="form-field">
+                  <label for="fName">Name</label>
+                  <input id="fName" name="name" type="text" placeholder="Your name" required autocomplete="name">
+                </div>
+                <div class="form-field">
+                  <label for="fEmail">Email</label>
+                  <input id="fEmail" name="email" type="email" placeholder="you@company.com" required autocomplete="email">
+                </div>
+                <div class="form-field">
+                  <label for="fMessage">Message</label>
+                  <textarea id="fMessage" name="message" placeholder="Tell me about your ML role, project, or collaboration..." required></textarea>
+                </div>
+                <button type="submit" id="formSubmitBtn" class="btn-dark" style="width:100%;">Send Message</button>
+                <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="contact-banner__copy">
+            <span class="tag-pill tag-pill--dark" style="margin-bottom:18px;background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:#fff;">Contact Me</span>
+            <h2>Let's Build<br>Together</h2>
+            <div class="contact-banner__points">
+              <div class="contact-point">
+                <strong>Direct Dispatch</strong>
+                <p>Every message goes straight to ritik45chaurasia@gmail.com — zero dummy forms.</p>
+              </div>
+              <div class="contact-point">
+                <strong>Open Opportunities</strong>
+                <p>ML / Deep Learning internships, applied AI research projects, and freelance MVPs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. FAQ ============ -->
+    <section class="faq-section" id="faq">
+      <div class="container faq-grid">
+        <a href="#contact" class="talk-card">
+          <div class="talk-card__avatar">
+            <img src="assets/ritik-mono.jpg" alt="Ritik Kumar">
+          </div>
+          <div>
+            <div class="talk-card__top">Quick Note</div>
+            <div class="talk-card__name">Ritik Kumar</div>
+            <div class="talk-card__role">ML/DL · B.Tech IT</div>
+          </div>
+          <span class="talk-card__arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>1. What is your primary technical focus?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
             </button>
+            <div class="faq-panel"><div class="faq-panel__inner"><p>Machine Learning, Deep Learning, Neural Networks (CNNs, BatchNorm, Dropout, Adam + LR decay), and Computer Vision (YOLO). I also build supporting FastAPI backends, React frontends, and Flutter prototypes to turn models into working apps.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>2. Why do ReDo previews open live while Tuffin uses a snapshot?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel__inner"><p>ReDo Owner and Customer portals allow interactive embedding right inside this page. thali.store enforces strict browser headers (X-Frame-Options: DENY and frame-ancestors 'none'), so it displays a fresh live snapshot with a one-click Open Site link.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>3. Are you open to internships or ML collaborations?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel__inner"><p>Yes — remote or Noida/Delhi NCR internships, applied ML/CV builds, and hackathon teams. Write via the form above and I will reply promptly.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>4. Where can I verify your resume and certificates?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-panel__inner"><p>Use the Download Resume PDF or Open ATS Resume buttons below, and click any 'View Certificate' link in the Achievements section to inspect the verified Google Drive copy.</p></div></div>
+          </div>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <!-- Mobile Sheet Drawer -->
-    <div class="mob-sheet" id="mobSheet" aria-hidden="true">
-        <button class="mob-sheet-close" id="mobClose" type="button" aria-label="Close navigation"><i class="fas fa-times"></i></button>
-        <a href="index.html" class="mob-link active">Home <i class="fas fa-arrow-right"></i></a>
-        <a href="work.html" class="mob-link">Work <i class="fas fa-arrow-right"></i></a>
-        <a href="about.html" class="mob-link">About <i class="fas fa-arrow-right"></i></a>
-        <a href="playground.html" class="mob-link">3D Lab <i class="fas fa-arrow-right"></i></a>
-        <a href="contact.html" class="mob-link">Contact <i class="fas fa-arrow-right"></i></a>
-        <a href="resume.html" target="_blank" rel="noopener" class="mob-link">Resume / CV <i class="fas fa-arrow-up-right-from-square"></i></a>
+  </main>
+
+  <!-- ============ 10. FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-bio">
+            Focused on Machine Learning, Deep Learning &amp; Neural Networks — <strong>shipping usable products that solve real problems.</strong>
+          </p>
+          <div class="footer-contact-links">
+            <a class="footer-phone" href="tel:+917250171036">+91 7250171036</a>
+            <a class="footer-email" href="mailto:ritik45chaurasia@gmail.com">ritik45chaurasia@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="footer-resume-box">
+          <h4>Curriculum Vitae</h4>
+          <p>Download the original PDF resume or view the printable version with verified certificate links.</p>
+          <div class="footer-resume-actions">
+            <a href="Ritik_Kumar_Resume.pdf" download="Ritik_Kumar_Resume.pdf" class="btn-dark">Download Resume PDF</a>
+            <a href="resume.html" class="btn-ghost">Open ATS Resume View ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#work">Live Demos</a></li>
+            <li><a href="resume.html">Resume</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Profiles</h5>
+          <ul>
+            <li><a href="https://github.com/re-etikk" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+            <li><a href="https://linkedin.com/in/reetikk" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="https://leetcode.com/u/reetikk/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a></li>
+            <li><a href="https://www.geeksforgeeks.org/profile/user_qt6ayqxoq4n" target="_blank" rel="noopener noreferrer">GeeksforGeeks ↗</a></li>
+          </ul>
+        </div>
+        <div class="footer-wordmark" aria-hidden="true">Ritik<sup>®</sup></div>
+      </div>
     </div>
+    <div class="footer-legal">© 2026 Ritik Kumar · B.Tech in Information Technology (IT), JSSATE Noida · Demo Preview</div>
+  </footer>
 
-    <main>
-        <!-- ==================== HERO STAGE ==================== -->
-        <section class="studio-hero">
-            <div class="wrap hero-layout">
-                <div>
-                    <div class="hero-eyebrow" data-enter>
-                        <span class="live-dot"></span>
-                        <span>Available for Internships &amp; Product Builds · Noida</span>
-                    </div>
-
-                    <h1 class="hero-headline" data-split>
-                        Turning sharp ideas into <span class="serif-it">tactile</span> digital products.
-                    </h1>
-
-                    <p class="hero-copy" data-enter>
-                        I’m <strong>Ritik Kumar</strong>, a B.Tech Information Technology engineer at JSSATE Noida building full-stack marketplaces, logistics platforms, and applied computer vision systems from sketch to launch.
-                    </p>
-
-                    <div class="hero-decoder-line" data-enter>
-                        <i class="fas fa-terminal"></i>
-                        <strong id="statusDecoder">Building Tuffin (thali.store)</strong>
-                    </div>
-
-                    <div class="hero-actions" data-enter>
-                        <a href="work.html" class="btn btn-ink mag">Explore Work <i class="fas fa-arrow-right"></i></a>
-                        <a href="playground.html" class="btn btn-porcelain mag"><i class="fas fa-cube"></i> Open 3D Lab</a>
-                        <a href="resume.html" target="_blank" rel="noopener" class="btn btn-porcelain mag"><i class="fas fa-file-lines"></i> Resume</a>
-                    </div>
-
-                    <div class="hero-social-dock" data-enter>
-                        <a href="https://github.com/re-etikk" target="_blank" rel="noopener" class="dock-icon-btn" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://linkedin.com/in/reetikk" target="_blank" rel="noopener" class="dock-icon-btn" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://leetcode.com/u/reetikk/" target="_blank" rel="noopener" class="dock-icon-btn" title="LeetCode" aria-label="LeetCode"><i class="fas fa-code"></i></a>
-                        <a href="https://www.geeksforgeeks.org/profile/user_qt6ayqxoq4n" target="_blank" rel="noopener" class="dock-icon-btn" title="GeeksforGeeks" aria-label="GeeksforGeeks"><i class="fas fa-laptop-code"></i></a>
-                        <a href="mailto:ritik45chaurasia@gmail.com" class="dock-icon-btn" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-
-                <!-- 3D Stylized Clay Bitmoji Avatar Stage -->
-                <div class="avatar-stage">
-                    <div class="avatar-card-3d tilt-card" data-cursor="HELLO">
-                        <div class="clay-chip pos-tl">
-                            <span class="clay-chip-icon warm"><i class="fas fa-utensils"></i></span>
-                            <div>
-                                <strong>Tuffin</strong>
-                                <small>thali.store · Live</small>
-                            </div>
-                        </div>
-
-                        <div class="avatar-card-inner">
-                            <img src="assets/ritik-3d-avatar.jpg" alt="3D stylized clay avatar of Ritik Kumar waving with laptop" width="440" height="440">
-                        </div>
-
-                        <div class="clay-chip pos-br">
-                            <span class="clay-chip-icon"><i class="fas fa-award"></i></span>
-                            <div>
-                                <strong>Top 60 / 132</strong>
-                                <small>IIIT Delhi · SIH 2026</small>
-                            </div>
-                        </div>
-
-                        <div class="clay-chip pos-bl">
-                            <span class="clay-chip-icon"><i class="fas fa-graduation-cap"></i></span>
-                            <div>
-                                <strong>B.Tech IT</strong>
-                                <small>JSSATE Noida · 25–29</small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== EDITORIAL METRICS STRIP ==================== -->
-        <section style="padding: 12px 0 64px; position:relative; z-index:10;">
-            <div class="wrap">
-                <div class="metrics-strip" data-stagger>
-                    <div class="metric-tile">
-                        <div class="metric-val"><span data-count="5">5</span><span class="accent">+</span></div>
-                        <div class="metric-label">Shipped Builds</div>
-                    </div>
-                    <div class="metric-tile">
-                        <div class="metric-val"><span data-count="150">150</span><span class="accent">+</span></div>
-                        <div class="metric-label">DSA Problems Solved</div>
-                    </div>
-                    <div class="metric-tile">
-                        <div class="metric-val"><span data-prefix="Top " data-count="60">Top 60</span></div>
-                        <div class="metric-label">IIIT Delhi / 132 Teams</div>
-                    </div>
-                    <div class="metric-tile">
-                        <div class="metric-val"><span data-count="94">94</span><span class="accent">%</span></div>
-                        <div class="metric-label">CNN Benchmark Acc.</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== KINETIC MARQUEE ==================== -->
-        <div class="marquee-strip" aria-hidden="true">
-            <div class="marquee-inner" id="marqueeTrack">
-                <span class="marquee-word">Tuffin (thali.store) <span class="marquee-sep"></span></span>
-                <span class="marquee-word">ReDo Smart Logistics <span class="marquee-sep"></span></span>
-                <span class="marquee-word">FocusAI &amp; Vision <span class="marquee-sep"></span></span>
-                <span class="marquee-word">FastAPI &amp; Flutter <span class="marquee-sep"></span></span>
-                <span class="marquee-word">Three.js &amp; GSAP 3.15 <span class="marquee-sep"></span></span>
-                <span class="marquee-word">Information Technology <span class="marquee-sep"></span></span>
-                <!-- duplicate -->
-                <span class="marquee-word">Tuffin (thali.store) <span class="marquee-sep"></span></span>
-                <span class="marquee-word">ReDo Smart Logistics <span class="marquee-sep"></span></span>
-                <span class="marquee-word">FocusAI &amp; Vision <span class="marquee-sep"></span></span>
-                <span class="marquee-word">FastAPI &amp; Flutter <span class="marquee-sep"></span></span>
-                <span class="marquee-word">Three.js &amp; GSAP 3.15 <span class="marquee-sep"></span></span>
-                <span class="marquee-word">Information Technology <span class="marquee-sep"></span></span>
-            </div>
-        </div>
-
-        <!-- ==================== SELECTED WORK BENTO (3D RENDERS) ==================== -->
-        <section class="band">
-            <div class="wrap">
-                <div class="section-head-row" data-reveal>
-                    <div>
-                        <span class="kicker"><i class="fas fa-sparkles"></i> Featured Case Studies</span>
-                        <h2 class="section-heading">Crafted with <span class="serif-it">precision</span> &amp; real users.</h2>
-                    </div>
-                    <p class="section-lead">
-                        Custom 3D product renders represent every shipped system — click any card to inspect specs, architecture, and live links.
-                    </p>
-                </div>
-
-                <div class="bento-work" data-stagger>
-                    <!-- Tuffin (thali.store) -->
-                    <article class="work-card span-7 tilt-card" data-cursor="INSPECT" onclick="openCaseStudy('tuffin')">
-                        <div class="card-sheen"></div>
-                        <div class="work-visual">
-                            <span class="work-badge">Food-Tech Marketplace</span>
-                            <span class="work-live-pill"><i class="fas fa-circle"></i> LIVE · thali.store</span>
-                            <img src="assets/obj-tuffin-3d.jpg" alt="3D porcelain thali bowl and QR pass for Tuffin thali.store" loading="lazy">
-                        </div>
-                        <div class="work-body">
-                            <h3 class="work-title">Tuffin (thali.store) — Daily Mess &amp; Tiffin Marketplace</h3>
-                            <p class="work-desc">Discover verified local mess kitchens, manage single-meal &amp; monthly passes, browse digital weekly menus, and verify meals instantly via counter QR check-in.</p>
-                            <div class="chip-row">
-                                <span class="chip">thali.store</span>
-                                <span class="chip">Counter QR</span>
-                                <span class="chip">Partner Onboarding</span>
-                                <span class="chip">Full-Stack</span>
-                            </div>
-                            <div class="work-foot">
-                                <span>Live Marketplace</span>
-                                <span class="work-open">Case Study <i class="fas fa-arrow-right"></i></span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- ReDo Smart Logistics -->
-                    <article class="work-card span-5 tilt-card" data-cursor="INSPECT" onclick="openCaseStudy('redo')">
-                        <div class="card-sheen"></div>
-                        <div class="work-visual">
-                            <span class="work-badge">SIH · Top 60</span>
-                            <span class="work-live-pill"><i class="fas fa-circle"></i> LIVE</span>
-                            <img src="assets/obj-redo-3d.jpg" alt="3D miniature freight truck for ReDo Smart Logistics" loading="lazy">
-                        </div>
-                        <div class="work-body">
-                            <h3 class="work-title">ReDo Smart Logistics</h3>
-                            <p class="work-desc">Backhaul freight platform matching shippers with idle trucks across owner and customer portals.</p>
-                            <div class="chip-row">
-                                <span class="chip">Flutter</span>
-                                <span class="chip">FastAPI</span>
-                                <span class="chip">Supabase</span>
-                            </div>
-                            <div class="work-foot">
-                                <span>Team Leader · 2026</span>
-                                <span class="work-open">Case Study <i class="fas fa-arrow-right"></i></span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- FocusAI / Vision -->
-                    <article class="work-card span-5 tilt-card" data-cursor="INSPECT" onclick="openCaseStudy('focus-ai')">
-                        <div class="card-sheen"></div>
-                        <div class="work-visual">
-                            <span class="work-badge">Computer Vision</span>
-                            <img src="assets/obj-ai-3d.jpg" alt="3D optical camera lens and neural cubes for FocusAI" loading="lazy">
-                        </div>
-                        <div class="work-body">
-                            <h3 class="work-title">FocusAI &amp; Focus Ninja</h3>
-                            <p class="work-desc">Real-time YOLO phone distraction detection, focus timers, intervention alerts, and daily study analytics.</p>
-                            <div class="chip-row">
-                                <span class="chip">Python</span>
-                                <span class="chip">YOLO</span>
-                                <span class="chip">OpenCV</span>
-                            </div>
-                            <div class="work-foot">
-                                <span>AI Engineering</span>
-                                <span class="work-open">Case Study <i class="fas fa-arrow-right"></i></span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Interactive Draggable Tech Dock Card -->
-                    <div class="work-card span-7" style="cursor:default; justify-content:space-between; padding: 30px; background: linear-gradient(155deg, #ffffff 0%, #eae4d8 100%);">
-                        <div>
-                            <span class="kicker"><i class="fas fa-hand-pointer"></i> Interactive · Drag Me</span>
-                            <h3 class="work-title" style="font-size: clamp(24px, 2.8vw, 32px); margin-top: 4px;">Pick up &amp; rearrange my core stack.</h3>
-                            <p class="work-desc" style="margin-top: 8px; max-width: 46ch;">Powered by GSAP Draggable inside this porcelain studio card — grab any badge and toss it around.</p>
-                        </div>
-                        <div class="sticker-board" style="margin-top: 22px; min-height: 170px; background: rgba(255,255,255,0.68);">
-                            <span class="studio-sticker cobalt-fill"><i class="fab fa-python"></i> Python</span>
-                            <span class="studio-sticker ink-fill"><i class="fas fa-bolt"></i> FastAPI</span>
-                            <span class="studio-sticker"><i class="fab fa-react"></i> React &amp; Vite</span>
-                            <span class="studio-sticker warm-fill"><i class="fas fa-eye"></i> YOLO Vision</span>
-                            <span class="studio-sticker"><i class="fas fa-mobile-screen"></i> Flutter</span>
-                            <span class="studio-sticker"><i class="fas fa-database"></i> Supabase</span>
-                            <span class="studio-sticker ink-fill"><i class="fas fa-cube"></i> Three.js</span>
-                            <span class="studio-sticker cobalt-fill"><i class="fas fa-wand-magic-sparkles"></i> GSAP 3.15</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div style="margin-top: 34px; display:flex; justify-content:center;" data-reveal>
-                    <a href="work.html" class="btn btn-ink mag">See All 5 Case Studies <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== CAPABILITIES ==================== -->
-        <section class="band band-soft">
-            <div class="wrap">
-                <div class="section-head-row" data-reveal>
-                    <div>
-                        <span class="kicker"><i class="fas fa-layer-group"></i> Capabilities</span>
-                        <h2 class="section-heading">Full stack, <span class="serif-it">zero friction.</span></h2>
-                    </div>
-                    <p class="section-lead">From data science models to interactive 3D front-ends, every layer is built with clarity and craft.</p>
-                </div>
-
-                <div class="cap-grid" data-stagger>
-                    <div class="cap-card tilt-card">
-                        <div class="cap-icon"><i class="fas fa-globe"></i></div>
-                        <h3>Marketplaces &amp; Web Apps</h3>
-                        <p>Production web platforms with clean auth, real-time sync, digital menus, and QR-verified booking workflows.</p>
-                    </div>
-                    <div class="cap-card tilt-card">
-                        <div class="cap-icon warm"><i class="fas fa-brain"></i></div>
-                        <h3>AI, Vision &amp; Data Science</h3>
-                        <p>YOLO object detection, CNN image classification, exploratory analysis, and Generative AI integrations.</p>
-                    </div>
-                    <div class="cap-card tilt-card">
-                        <div class="cap-icon"><i class="fas fa-cubes"></i></div>
-                        <h3>3D Motion &amp; Flutter Apps</h3>
-                        <p>Tactile GSAP 3.15 + Three.js web experiences alongside cross-platform Flutter mobile prototypes.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== CTA SLAB ==================== -->
-        <section class="band">
-            <div class="wrap">
-                <div class="cta-slab" data-reveal>
-                    <div>
-                        <h2>Let’s craft something <span class="serif-it">unforgettable.</span></h2>
-                        <p>Open for software engineering internships, early-stage product builds, and AI collaborations worldwide.</p>
-                    </div>
-                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
-                        <a href="contact.html" class="btn btn-cobalt mag">Start a Conversation <i class="fas fa-arrow-right"></i></a>
-                        <a href="about.html" class="btn btn-porcelain mag">Meet the Builder</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="studio-footer">
-        <div class="wrap">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <div class="footer-wordmark">Ritik Kumar<span class="cobalt">.</span></div>
-                    <p>B.Tech in Information Technology @ JSSATE Noida (2025–2029). Crafting full-stack platforms, marketplaces, and applied AI.</p>
-                </div>
-                <div class="footer-col">
-                    <h5>Pages</h5>
-                    <a href="index.html">Home</a>
-                    <a href="work.html">Work</a>
-                    <a href="about.html">About &amp; Skills</a>
-                    <a href="playground.html">3D Lab</a>
-                    <a href="contact.html">Contact</a>
-                </div>
-                <div class="footer-col">
-                    <h5>Featured</h5>
-                    <a href="https://www.thali.store/" target="_blank" rel="noopener">Tuffin (thali.store)</a>
-                    <a href="https://redo-trucks.vercel.app/" target="_blank" rel="noopener">ReDo Logistics</a>
-                    <a href="resume.html" target="_blank" rel="noopener">Interactive Resume</a>
-                    <a href="Ritik_Kumar_Resume.pdf" download="Ritik_Kumar_Resume.pdf">Resume PDF</a>
-                </div>
-                <div class="footer-col">
-                    <h5>Connect</h5>
-                    <a href="mailto:ritik45chaurasia@gmail.com">ritik45chaurasia@gmail.com</a>
-                    <a href="tel:+917250171036">+91 7250171036</a>
-                    <a href="https://github.com/re-etikk" target="_blank" rel="noopener">GitHub · @re-etikk</a>
-                    <a href="https://linkedin.com/in/reetikk" target="_blank" rel="noopener">LinkedIn · @reetikk</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <span>© 2027 Ritik Kumar · Alabaster 3D Studio</span>
-                <span>Three.js PBR · GSAP 3.15 · Lenis</span>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Case Study Modal -->
-    <div class="modal-scrim" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
-        <div class="modal-sheet" id="caseSheet">
-            <div class="modal-bar">
-                <span id="caseMeta">CASE STUDY</span>
-                <button type="button" class="modal-x" onclick="closeCaseStudy()">Close ✕</button>
-            </div>
-            <div class="modal-stage" id="caseStage"></div>
-            <div class="modal-content">
-                <div class="modal-prose">
-                    <h2 id="caseTitle">Project Title</h2>
-                    <div id="caseProse"></div>
-                </div>
-                <div>
-                    <div class="spec-card">
-                        <div class="spec-head">SYSTEM SPECIFICATIONS</div>
-                        <table class="spec-table" id="caseSpecs"></table>
-                    </div>
-                    <div class="modal-cta-row" id="caseLinks"></div>
-                </div>
-            </div>
-        </div>
-    </div>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Flip.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
