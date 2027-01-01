@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="3D Interactive Playground & GSAP Lab by Ritik Kumar — Real-time Three.js PBR sculptures, MorphSVG, DrawSVG, and Draggable physics experiments.">
+    <meta name="theme-color" content="#f3efe7">
+    <title>3D Lab — Ritik Kumar | WebGL &amp; GSAP Experiments</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles/studio.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Flip.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrambleTextPlugin.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollToPlugin.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/MorphSVGPlugin.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Draggable.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Observer.min.js" defer></script>
+    <script src="scripts/data.js" defer></script>
+    <script src="scripts/scene3d.js" defer></script>
+    <script src="scripts/engine.js" defer></script>
+</head>
+<body>
+    <canvas id="studio-webgl" aria-hidden="true"></canvas>
+    <div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="route-curtain" aria-hidden="true">
+        <div class="route-layer route-layer-cobalt"></div>
+        <div class="route-layer route-layer-ink"><div class="route-word" id="routeWord">3D Lab</div></div>
+    </div>
+
+    <div class="studio-cursor" id="studioCursor" aria-hidden="true"><span id="cursorText">OPEN</span></div>
+
+    <header class="dock-header">
+        <div class="dock-inner">
+            <a href="index.html" class="dock-pill dock-brand"><span class="brand-monogram">RK</span><span>Ritik Kumar</span></a>
+            <nav class="dock-pill dock-nav-wrap" aria-label="Main navigation">
+                <ul class="dock-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="work.html">Work</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="playground.html" class="active">3D Lab</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="dock-pill">
+                <span class="dock-status"><span class="live-dot"></span> <span id="istClock">NOIDA · IST</span></span>
+                <a href="contact.html" class="dock-cta mag">Let’s Talk</a>
+            </div>
+            <button class="mob-menu-trigger" id="mobOpen" type="button" aria-label="Open navigation"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <div class="mob-sheet" id="mobSheet" aria-hidden="true">
+        <button class="mob-sheet-close" id="mobClose" type="button" aria-label="Close navigation"><i class="fas fa-times"></i></button>
+        <a href="index.html" class="mob-link">Home <i class="fas fa-arrow-right"></i></a>
+        <a href="work.html" class="mob-link">Work <i class="fas fa-arrow-right"></i></a>
+        <a href="about.html" class="mob-link">About <i class="fas fa-arrow-right"></i></a>
+        <a href="playground.html" class="mob-link active">3D Lab <i class="fas fa-arrow-right"></i></a>
+        <a href="contact.html" class="mob-link">Contact <i class="fas fa-arrow-right"></i></a>
+        <a href="resume.html" target="_blank" rel="noopener" class="mob-link">Resume / CV <i class="fas fa-arrow-up-right-from-square"></i></a>
+    </div>
+
+    <main>
+        <section class="page-banner">
+            <div class="wrap">
+                <span class="kicker" data-enter><i class="fas fa-flask"></i> Interactive Experiments</span>
+                <h1 class="section-heading" style="max-width:16ch;" data-split>Play with <span class="serif-it">3D motion</span> &amp; physics.</h1>
+                <p class="section-lead" style="margin-top:16px;" data-enter>
+                    A live sandbox combining Three.js PBR sculptures, GSAP MorphSVG, DrawSVG, and Draggable interactions — drag the canvas to orbit any geometry in real time.
+                </p>
+            </div>
+        </section>
+
+        <!-- Interactive Three.js Sculpture Studio -->
+        <section class="band">
+            <div class="wrap">
+                <div class="lab-layout" data-reveal>
+                    <div class="lab-stage" data-cursor="ORBIT">
+                        <canvas id="lab-webgl"></canvas>
+                        <div class="lab-hud">
+                            <span>DRAG TO ROTATE · PBR CLEARCOAT</span>
+                            <span id="labShapeLabel">SCULPTURE: GYRO</span>
+                        </div>
+                    </div>
+
+                    <aside class="lab-controls">
+                        <div class="ctrl-group">
+                            <h4>Geometry Preset</h4>
+                            <div class="ctrl-pills">
+                                <button type="button" class="ctrl-btn active" data-shape="gyro">Ceramic Gyro</button>
+                                <button type="button" class="ctrl-btn" data-shape="knot">Torus Knot</button>
+                                <button type="button" class="ctrl-btn" data-shape="neural">Neural Sphere</button>
+                                <button type="button" class="ctrl-btn" data-shape="voxels">Voxel Matrix</button>
+                            </div>
+                        </div>
+
+                        <div class="ctrl-group">
+                            <h4>Material Accent</h4>
+                            <div class="swatch-row">
+                                <button type="button" class="swatch active" data-color="#1f45ff" style="background:#1f45ff;" aria-label="Studio Cobalt"></button>
+                                <button type="button" class="swatch" data-color="#e5482e" style="background:#e5482e;" aria-label="Signal Vermilion"></button>
+                                <button type="button" class="swatch" data-color="#111216" style="background:#111216;" aria-label="Carbon Ink"></button>
+                                <button type="button" class="swatch" data-color="#0f9f6e" style="background:#0f9f6e;" aria-label="Studio Emerald"></button>
+                            </div>
+                        </div>
+
+                        <div class="ctrl-group">
+                            <h4>Rotation Velocity</h4>
+                            <input type="range" class="ctrl-range" id="labSpeed" min="0" max="3" step="0.1" value="1">
+                        </div>
+
+                        <div class="ctrl-group">
+                            <h4>Surface Mode</h4>
+                            <button type="button" class="btn btn-porcelain btn-sm" id="wireToggle" style="width:100%;">
+                                <i class="fas fa-draw-polygon"></i> Toggle Wireframe
+                            </button>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- GSAP MorphSVG + DrawSVG Row -->
+        <section class="band band-soft">
+            <div class="wrap">
+                <div class="row-2" style="gap:24px;" data-stagger>
+                    <!-- MorphSVG -->
+                    <div class="morph-demo">
+                        <span class="kicker"><i class="fas fa-shapes"></i> GSAP MorphSVGPlugin</span>
+                        <svg viewBox="0 0 100 100" width="150" height="150" aria-label="Interactive morphing SVG shape">
+                            <path id="morphShape" fill="#1f45ff" d="M50,8 C72,8 92,26 92,50 C92,74 72,92 50,92 C28,92 8,74 8,50 C8,26 28,8 50,8 Z"></path>
+                        </svg>
+                        <p style="font-size:14.5px; color:var(--ink-2); max-width:34ch;">Elastic SVG path interpolation between organic circle, hexagon, star, and badge silhouettes.</p>
+                        <button type="button" class="btn btn-ink btn-sm mag" id="morphTrigger">Morph Shape <i class="fas fa-shuffle"></i></button>
+                    </div>
+
+                    <!-- DrawSVG -->
+                    <div class="morph-demo">
+                        <span class="kicker"><i class="fas fa-pen-nib"></i> GSAP DrawSVGPlugin</span>
+                        <svg viewBox="0 0 260 110" width="240" height="106" fill="none" aria-label="Animated continuous line stroke">
+                            <path data-draw stroke="#111216" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M18,78 C34,16 62,14 68,62 C72,92 98,18 118,52 C132,76 154,20 176,58 C192,84 220,24 242,46"></path>
+                            <circle cx="242" cy="46" r="6" fill="#e5482e"></circle>
+                        </svg>
+                        <p style="font-size:14.5px; color:var(--ink-2); max-width:34ch;">Scroll-triggered vector stroke drawing synced seamlessly with GSAP’s easing curves.</p>
+                        <button type="button" class="btn btn-porcelain btn-sm mag" id="replayDraw">Replay Stroke <i class="fas fa-rotate-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Full-Width Draggable Sandbox -->
+        <section class="band">
+            <div class="wrap">
+                <div class="section-head-row" data-reveal>
+                    <div>
+                        <span class="kicker"><i class="fas fa-hand-pointer"></i> GSAP Draggable</span>
+                        <h2 class="section-heading">Tossable <span class="serif-it">studio</span> tokens.</h2>
+                    </div>
+                    <p class="section-lead">Grab any skill token below and rearrange the board — touch and pointer friendly.</p>
+                </div>
+
+                <div class="sticker-board" style="min-height: 240px;">
+                    <span class="studio-sticker cobalt-fill"><i class="fab fa-python"></i> Python</span>
+                    <span class="studio-sticker ink-fill"><i class="fas fa-bolt"></i> FastAPI</span>
+                    <span class="studio-sticker"><i class="fab fa-react"></i> React &amp; Vite</span>
+                    <span class="studio-sticker warm-fill"><i class="fas fa-utensils"></i> thali.store</span>
+                    <span class="studio-sticker"><i class="fas fa-truck"></i> ReDo Logistics</span>
+                    <span class="studio-sticker ink-fill"><i class="fas fa-eye"></i> YOLO Vision</span>
+                    <span class="studio-sticker"><i class="fas fa-mobile-screen"></i> Flutter</span>
+                    <span class="studio-sticker cobalt-fill"><i class="fas fa-cube"></i> Three.js</span>
+                    <span class="studio-sticker"><i class="fas fa-database"></i> Supabase</span>
+                    <span class="studio-sticker warm-fill"><i class="fas fa-fire"></i> Firebase</span>
+                    <span class="studio-sticker"><i class="fas fa-brain"></i> TensorFlow</span>
+                    <span class="studio-sticker ink-fill"><i class="fas fa-code"></i> C++ DSA</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="studio-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-wordmark">Ritik Kumar<span class="cobalt">.</span></div>
+                    <p>B.Tech in Information Technology @ JSSATE Noida (2025–2029).</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Pages</h5>
+                    <a href="index.html">Home</a>
+                    <a href="work.html">Work</a>
+                    <a href="about.html">About &amp; Skills</a>
+                    <a href="playground.html">3D Lab</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Featured</h5>
+                    <a href="https://www.thali.store/" target="_blank" rel="noopener">Tuffin (thali.store)</a>
+                    <a href="https://redo-trucks.vercel.app/" target="_blank" rel="noopener">ReDo Logistics</a>
+                    <a href="resume.html" target="_blank" rel="noopener">Interactive Resume</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Connect</h5>
+                    <a href="mailto:ritik45chaurasia@gmail.com">ritik45chaurasia@gmail.com</a>
+                    <a href="tel:+917250171036">+91 7250171036</a>
+                    <a href="https://github.com/re-etikk" target="_blank" rel="noopener">GitHub · @re-etikk</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2027 Ritik Kumar · Alabaster 3D Studio</span>
+                <span>Three.js PBR · GSAP 3.15 · Lenis</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var lab = window.initPlaygroundLab3D ? window.initPlaygroundLab3D() : null;
+            var wireOn = false;
+
+            document.querySelectorAll('[data-shape]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('[data-shape]').forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    var sh = btn.getAttribute('data-shape');
+                    var lbl = document.getElementById('labShapeLabel');
+                    if (lbl) lbl.textContent = 'SCULPTURE: ' + sh.toUpperCase();
+                    if (lab) lab.setShape(sh);
+                });
+            });
+
+            document.querySelectorAll('[data-color]').forEach(function (sw) {
+                sw.addEventListener('click', function () {
+                    document.querySelectorAll('[data-color]').forEach(function (s) { s.classList.remove('active'); });
+                    sw.classList.add('active');
+                    if (lab) lab.setColor(sw.getAttribute('data-color'));
+                });
+            });
+
+            var speedEl = document.getElementById('labSpeed');
+            if (speedEl) {
+                speedEl.addEventListener('input', function () {
+                    if (lab) lab.setSpeed(parseFloat(speedEl.value));
+                });
+            }
+
+            var wireBtn = document.getElementById('wireToggle');
+            if (wireBtn) {
+                wireBtn.addEventListener('click', function () {
+                    wireOn = !wireOn;
+                    if (lab) lab.setWire(wireOn);
+                    wireBtn.innerHTML = wireOn
+                        ? '<i class="fas fa-cube"></i> Solid Ceramic Mode'
+                        : '<i class="fas fa-draw-polygon"></i> Toggle Wireframe';
+                });
+            }
+
+            var replayBtn = document.getElementById('replayDraw');
+            if (replayBtn) {
+                replayBtn.addEventListener('click', function () {
+                    if (window.gsap && window.DrawSVGPlugin) {
+                        gsap.fromTo('[data-draw]', { drawSVG: '0%' }, { drawSVG: '100%', duration: 1.4, ease: 'power3.inOut' });
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -3,284 +3,357 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ritik Kumar — Full-Stack Developer, Machine Learning & AI Engineer. B.Tech in Information Technology at JSSATE Noida. Builder of Tuffin (thali.store) & ReDo Smart Logistics.">
-    <meta name="theme-color" content="#121212">
-    <title>Ritik Kumar — Full-Stack &amp; ML/AI Engineer | Home</title>
+    <meta name="description" content="Ritik Kumar — 3D Interactive Studio Portfolio. B.Tech in Information Technology @ JSSATE Noida. Builder of Tuffin (thali.store), ReDo Smart Logistics, and AI Vision systems.">
+    <meta name="theme-color" content="#f3efe7">
+    <title>Ritik Kumar — Product Engineer &amp; 3D Creative Studio</title>
     <link rel="icon" type="image/png" href="favicon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Lato:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="styles/studio.css">
 
-    <!-- GSAP 3.15.1 (100% Free incl. Bonus Plugins) -->
+    <!-- Three.js PBR + Lenis + Full GSAP 3.15.1 Bonus Plugin Suite -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Flip.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrambleTextPlugin.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollToPlugin.min.js" defer></script>
-    <script src="js/main.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/MorphSVGPlugin.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Draggable.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Observer.min.js" defer></script>
+    <script src="scripts/data.js" defer></script>
+    <script src="scripts/scene3d.js" defer></script>
+    <script src="scripts/engine.js" defer></script>
 </head>
 <body>
-    <!-- Ambient Canvas & Glow -->
-    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
-    <div class="ambient-glow" aria-hidden="true"></div>
+    <!-- Ambient Three.js PBR 3D Studio Canvas -->
+    <canvas id="studio-webgl" aria-hidden="true"></canvas>
 
     <!-- Scroll Progress -->
-    <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollBar"></div></div>
+    <div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
 
-    <!-- Kinetic Page Transition Curtain -->
-    <div class="page-curtain" aria-hidden="true">
-        <div class="curtain-panel curtain-orange"></div>
-        <div class="curtain-panel curtain-dark"><div class="curtain-label" id="curtainLabel">HOME</div></div>
+    <!-- Kinetic Route Transition Curtain -->
+    <div class="route-curtain" aria-hidden="true">
+        <div class="route-layer route-layer-cobalt"></div>
+        <div class="route-layer route-layer-ink"><div class="route-word" id="routeWord">Studio Home</div></div>
     </div>
 
-    <!-- Custom Cursor -->
-    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-    <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorLabel">OPEN</span></div>
+    <!-- Contextual Cursor -->
+    <div class="studio-cursor" id="studioCursor" aria-hidden="true"><span id="cursorText">OPEN</span></div>
 
-    <!-- Navbar (Exact Figma Structure) -->
-    <header class="navbar" id="navbar">
-        <div class="container nav-row">
-            <a href="index.html" class="brand-logo">RITIK<span>.</span></a>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="about.html">About me</a></li>
-                <li><a href="portfolio.html">Portfolio</a></li>
-                <li><a href="contact.html">Contact me</a></li>
-            </ul>
-            <div class="nav-right">
-                <a href="contact.html" class="btn-nav-hire magnetic">Hire Me</a>
-                <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open menu">
-                    <i class="fas fa-bars"></i>
-                </button>
+    <!-- Floating Porcelain Navigation Dock -->
+    <header class="dock-header">
+        <div class="dock-inner">
+            <a href="index.html" class="dock-pill dock-brand">
+                <span class="brand-monogram">RK</span>
+                <span>Ritik Kumar</span>
+            </a>
+
+            <nav class="dock-pill dock-nav-wrap" aria-label="Main navigation">
+                <ul class="dock-nav">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="work.html">Work</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="playground.html">3D Lab</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="dock-pill">
+                <span class="dock-status"><span class="live-dot"></span> <span id="istClock">NOIDA · IST</span></span>
+                <a href="contact.html" class="dock-cta mag">Let’s Talk</a>
             </div>
+
+            <button class="mob-menu-trigger" id="mobOpen" type="button" aria-label="Open navigation">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
     </header>
 
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-nav-drawer" id="mobileDrawer" aria-hidden="true">
-        <button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu"><i class="fas fa-times"></i></button>
-        <a href="index.html" class="drawer-link active">Home <i class="fas fa-arrow-right"></i></a>
-        <a href="services.html" class="drawer-link">Services <i class="fas fa-arrow-right"></i></a>
-        <a href="about.html" class="drawer-link">About me <i class="fas fa-arrow-right"></i></a>
-        <a href="portfolio.html" class="drawer-link">Portfolio <i class="fas fa-arrow-right"></i></a>
-        <a href="contact.html" class="drawer-link">Contact me <i class="fas fa-arrow-right"></i></a>
-        <a href="contact.html" class="btn btn-orange drawer-cta">Hire Me</a>
+    <!-- Mobile Sheet Drawer -->
+    <div class="mob-sheet" id="mobSheet" aria-hidden="true">
+        <button class="mob-sheet-close" id="mobClose" type="button" aria-label="Close navigation"><i class="fas fa-times"></i></button>
+        <a href="index.html" class="mob-link active">Home <i class="fas fa-arrow-right"></i></a>
+        <a href="work.html" class="mob-link">Work <i class="fas fa-arrow-right"></i></a>
+        <a href="about.html" class="mob-link">About <i class="fas fa-arrow-right"></i></a>
+        <a href="playground.html" class="mob-link">3D Lab <i class="fas fa-arrow-right"></i></a>
+        <a href="contact.html" class="mob-link">Contact <i class="fas fa-arrow-right"></i></a>
+        <a href="resume.html" target="_blank" rel="noopener" class="mob-link">Resume / CV <i class="fas fa-arrow-up-right-from-square"></i></a>
     </div>
 
     <main>
-        <!-- ==================== HERO (FIGMA DARK & ORANGE) ==================== -->
-        <section class="hero-home">
-            <div class="container hero-grid">
-                <div class="hero-left">
-                    <p class="hero-hi" data-hero-fade>Hi I am</p>
-                    <p class="hero-name" data-hero-fade>Ritik Kumar</p>
-                    <h1 class="hero-role" data-hero-role>Full-Stack &amp; ML Engineer</h1>
-                    <p class="hero-subrole" data-hero-fade>
-                        <span class="dot"></span>
-                        <span>B.Tech IT @ JSSATE · <span class="hero-role-cycle" id="heroRoleCycle">Builder of Tuffin (thali.store)</span></span>
+        <!-- ==================== HERO STAGE ==================== -->
+        <section class="studio-hero">
+            <div class="wrap hero-layout">
+                <div>
+                    <div class="hero-eyebrow" data-enter>
+                        <span class="live-dot"></span>
+                        <span>Available for Internships &amp; Product Builds · Noida</span>
+                    </div>
+
+                    <h1 class="hero-headline" data-split>
+                        Turning sharp ideas into <span class="serif-it">tactile</span> digital products.
+                    </h1>
+
+                    <p class="hero-copy" data-enter>
+                        I’m <strong>Ritik Kumar</strong>, a B.Tech Information Technology engineer at JSSATE Noida building full-stack marketplaces, logistics platforms, and applied computer vision systems from sketch to launch.
                     </p>
 
-                    <div class="social-circles" data-hero-fade>
-                        <a href="https://github.com/re-etikk" target="_blank" rel="noopener" class="social-circle" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://linkedin.com/in/reetikk" target="_blank" rel="noopener" class="social-circle" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://leetcode.com/u/reetikk/" target="_blank" rel="noopener" class="social-circle" title="LeetCode" aria-label="LeetCode"><i class="fas fa-code"></i></a>
-                        <a href="https://www.geeksforgeeks.org/profile/user_qt6ayqxoq4n" target="_blank" rel="noopener" class="social-circle" title="GeeksforGeeks" aria-label="GeeksforGeeks"><i class="fas fa-laptop-code"></i></a>
-                        <a href="mailto:ritik45chaurasia@gmail.com" class="social-circle" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    <div class="hero-decoder-line" data-enter>
+                        <i class="fas fa-terminal"></i>
+                        <strong id="statusDecoder">Building Tuffin (thali.store)</strong>
                     </div>
 
-                    <div class="hero-cta-row" data-hero-fade>
-                        <a href="contact.html" class="btn btn-orange magnetic">Hire Me</a>
-                        <a href="resume.html" target="_blank" rel="noopener" class="btn btn-outline magnetic">
-                            <i class="fas fa-download"></i> Download CV
-                        </a>
+                    <div class="hero-actions" data-enter>
+                        <a href="work.html" class="btn btn-ink mag">Explore Work <i class="fas fa-arrow-right"></i></a>
+                        <a href="playground.html" class="btn btn-porcelain mag"><i class="fas fa-cube"></i> Open 3D Lab</a>
+                        <a href="resume.html" target="_blank" rel="noopener" class="btn btn-porcelain mag"><i class="fas fa-file-lines"></i> Resume</a>
                     </div>
 
-                    <div class="stats-card" data-hero-fade>
-                        <div class="stat-cell">
-                            <div class="stat-num" data-count="5" data-suffix="+">5+</div>
-                            <div class="stat-lbl">Projects Built</div>
-                        </div>
-                        <div class="stat-cell">
-                            <div class="stat-num" data-count="150" data-suffix="+">150+</div>
-                            <div class="stat-lbl">DSA Solved</div>
-                        </div>
-                        <div class="stat-cell">
-                            <div class="stat-num" data-count="60" data-prefix="Top ">Top 60</div>
-                            <div class="stat-lbl">IIIT Delhi Teams</div>
-                        </div>
+                    <div class="hero-social-dock" data-enter>
+                        <a href="https://github.com/re-etikk" target="_blank" rel="noopener" class="dock-icon-btn" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/reetikk" target="_blank" rel="noopener" class="dock-icon-btn" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://leetcode.com/u/reetikk/" target="_blank" rel="noopener" class="dock-icon-btn" title="LeetCode" aria-label="LeetCode"><i class="fas fa-code"></i></a>
+                        <a href="https://www.geeksforgeeks.org/profile/user_qt6ayqxoq4n" target="_blank" rel="noopener" class="dock-icon-btn" title="GeeksforGeeks" aria-label="GeeksforGeeks"><i class="fas fa-laptop-code"></i></a>
+                        <a href="mailto:ritik45chaurasia@gmail.com" class="dock-icon-btn" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
                     </div>
                 </div>
 
-                <!-- Monochrome Portrait inside Dark Circular Frame -->
-                <div class="hero-right">
-                    <div class="portrait-orbit tilt-3d">
-                        <div class="portrait-backdrop-circle"></div>
-                        <div class="portrait-ring-dashed" aria-hidden="true"></div>
-                        <div class="portrait-ring-arc" aria-hidden="true"></div>
-                        <div class="portrait-badge b-top"><i class="fas fa-utensils"></i> thali.store · Live</div>
-                        <div class="portrait-img-wrap">
-                            <img src="assets/ritik-portrait.jpg" alt="Ritik Kumar monochrome studio portrait" width="490" height="490">
+                <!-- 3D Stylized Clay Bitmoji Avatar Stage -->
+                <div class="avatar-stage">
+                    <div class="avatar-card-3d tilt-card" data-cursor="HELLO">
+                        <div class="clay-chip pos-tl">
+                            <span class="clay-chip-icon warm"><i class="fas fa-utensils"></i></span>
+                            <div>
+                                <strong>Tuffin</strong>
+                                <small>thali.store · Live</small>
+                            </div>
                         </div>
-                        <div class="portrait-badge b-bot"><i class="fas fa-award"></i> SIH 2026 Leader</div>
+
+                        <div class="avatar-card-inner">
+                            <img src="assets/ritik-3d-avatar.jpg" alt="3D stylized clay avatar of Ritik Kumar waving with laptop" width="440" height="440">
+                        </div>
+
+                        <div class="clay-chip pos-br">
+                            <span class="clay-chip-icon"><i class="fas fa-award"></i></span>
+                            <div>
+                                <strong>Top 60 / 132</strong>
+                                <small>IIIT Delhi · SIH 2026</small>
+                            </div>
+                        </div>
+
+                        <div class="clay-chip pos-bl">
+                            <span class="clay-chip-icon"><i class="fas fa-graduation-cap"></i></span>
+                            <div>
+                                <strong>B.Tech IT</strong>
+                                <small>JSSATE Noida · 25–29</small>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== TECH TICKER ==================== -->
-        <div class="ticker-band" aria-hidden="true">
-            <div class="ticker-track" id="tickerTrack">
-                <span class="ticker-item">Tuffin (thali.store) <span class="ticker-dot"></span></span>
-                <span class="ticker-item">ReDo Smart Logistics <span class="ticker-dot"></span></span>
-                <span class="ticker-item">Python &amp; FastAPI <span class="ticker-dot"></span></span>
-                <span class="ticker-item">React &amp; Vite <span class="ticker-dot"></span></span>
-                <span class="ticker-item">Flutter Mobile Apps <span class="ticker-dot"></span></span>
-                <span class="ticker-item">YOLO Computer Vision <span class="ticker-dot"></span></span>
-                <span class="ticker-item">TensorFlow &amp; Keras <span class="ticker-dot"></span></span>
-                <span class="ticker-item">Supabase &amp; Firebase <span class="ticker-dot"></span></span>
-                <!-- Duplicate for seamless loop -->
-                <span class="ticker-item">Tuffin (thali.store) <span class="ticker-dot"></span></span>
-                <span class="ticker-item">ReDo Smart Logistics <span class="ticker-dot"></span></span>
-                <span class="ticker-item">Python &amp; FastAPI <span class="ticker-dot"></span></span>
-                <span class="ticker-item">React &amp; Vite <span class="ticker-dot"></span></span>
-                <span class="ticker-item">Flutter Mobile Apps <span class="ticker-dot"></span></span>
-                <span class="ticker-item">YOLO Computer Vision <span class="ticker-dot"></span></span>
-                <span class="ticker-item">TensorFlow &amp; Keras <span class="ticker-dot"></span></span>
-                <span class="ticker-item">Supabase &amp; Firebase <span class="ticker-dot"></span></span>
+        <!-- ==================== EDITORIAL METRICS STRIP ==================== -->
+        <section style="padding: 12px 0 64px; position:relative; z-index:10;">
+            <div class="wrap">
+                <div class="metrics-strip" data-stagger>
+                    <div class="metric-tile">
+                        <div class="metric-val"><span data-count="5">5</span><span class="accent">+</span></div>
+                        <div class="metric-label">Shipped Builds</div>
+                    </div>
+                    <div class="metric-tile">
+                        <div class="metric-val"><span data-count="150">150</span><span class="accent">+</span></div>
+                        <div class="metric-label">DSA Problems Solved</div>
+                    </div>
+                    <div class="metric-tile">
+                        <div class="metric-val"><span data-prefix="Top " data-count="60">Top 60</span></div>
+                        <div class="metric-label">IIIT Delhi / 132 Teams</div>
+                    </div>
+                    <div class="metric-tile">
+                        <div class="metric-val"><span data-count="94">94</span><span class="accent">%</span></div>
+                        <div class="metric-label">CNN Benchmark Acc.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== KINETIC MARQUEE ==================== -->
+        <div class="marquee-strip" aria-hidden="true">
+            <div class="marquee-inner" id="marqueeTrack">
+                <span class="marquee-word">Tuffin (thali.store) <span class="marquee-sep"></span></span>
+                <span class="marquee-word">ReDo Smart Logistics <span class="marquee-sep"></span></span>
+                <span class="marquee-word">FocusAI &amp; Vision <span class="marquee-sep"></span></span>
+                <span class="marquee-word">FastAPI &amp; Flutter <span class="marquee-sep"></span></span>
+                <span class="marquee-word">Three.js &amp; GSAP 3.15 <span class="marquee-sep"></span></span>
+                <span class="marquee-word">Information Technology <span class="marquee-sep"></span></span>
+                <!-- duplicate -->
+                <span class="marquee-word">Tuffin (thali.store) <span class="marquee-sep"></span></span>
+                <span class="marquee-word">ReDo Smart Logistics <span class="marquee-sep"></span></span>
+                <span class="marquee-word">FocusAI &amp; Vision <span class="marquee-sep"></span></span>
+                <span class="marquee-word">FastAPI &amp; Flutter <span class="marquee-sep"></span></span>
+                <span class="marquee-word">Three.js &amp; GSAP 3.15 <span class="marquee-sep"></span></span>
+                <span class="marquee-word">Information Technology <span class="marquee-sep"></span></span>
             </div>
         </div>
 
-        <!-- ==================== SERVICES SNAPSHOT ==================== -->
-        <section class="section">
-            <div class="container">
-                <div class="sec-head" data-reveal>
-                    <h2>Services <span>I Offer</span></h2>
-                    <p>End-to-end engineering from responsive web marketplaces to machine learning pipelines and mobile applications.</p>
+        <!-- ==================== SELECTED WORK BENTO (3D RENDERS) ==================== -->
+        <section class="band">
+            <div class="wrap">
+                <div class="section-head-row" data-reveal>
+                    <div>
+                        <span class="kicker"><i class="fas fa-sparkles"></i> Featured Case Studies</span>
+                        <h2 class="section-heading">Crafted with <span class="serif-it">precision</span> &amp; real users.</h2>
+                    </div>
+                    <p class="section-lead">
+                        Custom 3D product renders represent every shipped system — click any card to inspect specs, architecture, and live links.
+                    </p>
                 </div>
 
-                <div class="services-grid" data-stagger-group>
-                    <article class="card-dark service-card tilt-3d">
-                        <div class="card-glare"></div>
-                        <div class="service-icon"><i class="fas fa-layer-group"></i></div>
-                        <h3>Full-Stack Web Dev</h3>
-                        <p>Fast, responsive web platforms and marketplaces built with React, Vite, REST APIs, and modern cloud databases.</p>
-                    </article>
-                    <article class="card-dark service-card tilt-3d">
-                        <div class="card-glare"></div>
-                        <div class="service-icon"><i class="fas fa-brain"></i></div>
-                        <h3>AI, ML &amp; Vision</h3>
-                        <p>YOLO object detection, CNN image classifiers, NLP workflows, and practical data science models ready for deployment.</p>
-                    </article>
-                    <article class="card-dark service-card tilt-3d">
-                        <div class="card-glare"></div>
-                        <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
-                        <h3>Flutter &amp; APIs</h3>
-                        <p>Cross-platform mobile apps powered by FastAPI microservices, Firebase/Supabase realtime sync, and QR workflows.</p>
-                    </article>
-                </div>
-
-                <div style="text-align:center; margin-top:36px;" data-reveal>
-                    <a href="services.html" class="btn btn-outline magnetic">Explore All Services <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== FEATURED WORKS PREVIEW ==================== -->
-        <section class="section section-alt">
-            <div class="container">
-                <div class="sec-head" data-reveal>
-                    <h2>Featured <span>Work</span></h2>
-                    <p>Real shipped marketplaces, hackathon-winning logistics systems, and computer vision builds.</p>
-                </div>
-
-                <div class="projects-grid three-col" data-stagger-group>
-                    <!-- thali.store -->
-                    <article class="card-dark project-card tilt-3d" data-cursor="VIEW" onclick="openProjectModal('thali-store')">
-                        <div class="card-glare"></div>
-                        <div class="project-thumb">
-                            <span class="project-cat-badge">Live Startup</span>
-                            <span class="project-live-dot"><i class="fas fa-circle"></i> LIVE</span>
-                            <div class="tuffin-preview">
-                                <div class="tuffin-brand"><i class="fas fa-utensils"></i> tuffin</div>
-                                <div class="tuffin-domain">thali.store</div>
-                                <div class="tuffin-pills">
-                                    <span class="tuffin-pill"><i class="fas fa-qrcode"></i> Counter QR</span>
-                                    <span class="tuffin-pill"><i class="fas fa-calendar-check"></i> Meal Passes</span>
-                                </div>
-                            </div>
+                <div class="bento-work" data-stagger>
+                    <!-- Tuffin (thali.store) -->
+                    <article class="work-card span-7 tilt-card" data-cursor="INSPECT" onclick="openCaseStudy('tuffin')">
+                        <div class="card-sheen"></div>
+                        <div class="work-visual">
+                            <span class="work-badge">Food-Tech Marketplace</span>
+                            <span class="work-live-pill"><i class="fas fa-circle"></i> LIVE · thali.store</span>
+                            <img src="assets/obj-tuffin-3d.jpg" alt="3D porcelain thali bowl and QR pass for Tuffin thali.store" loading="lazy">
                         </div>
-                        <div class="project-content">
-                            <h3>Tuffin (thali.store)</h3>
-                            <p>Daily mess &amp; tiffin marketplace with verified kitchens, flexible meal passes, digital menus, and instant counter QR check-in.</p>
-                            <div class="project-footer">
-                                <span>Food-Tech · Marketplace</span>
-                                <span class="project-link-cta">Inspect <i class="fas fa-arrow-right"></i></span>
+                        <div class="work-body">
+                            <h3 class="work-title">Tuffin (thali.store) — Daily Mess &amp; Tiffin Marketplace</h3>
+                            <p class="work-desc">Discover verified local mess kitchens, manage single-meal &amp; monthly passes, browse digital weekly menus, and verify meals instantly via counter QR check-in.</p>
+                            <div class="chip-row">
+                                <span class="chip">thali.store</span>
+                                <span class="chip">Counter QR</span>
+                                <span class="chip">Partner Onboarding</span>
+                                <span class="chip">Full-Stack</span>
+                            </div>
+                            <div class="work-foot">
+                                <span>Live Marketplace</span>
+                                <span class="work-open">Case Study <i class="fas fa-arrow-right"></i></span>
                             </div>
                         </div>
                     </article>
 
                     <!-- ReDo Smart Logistics -->
-                    <article class="card-dark project-card tilt-3d" data-cursor="VIEW" onclick="openProjectModal('redo-trucks')">
-                        <div class="card-glare"></div>
-                        <div class="project-thumb">
-                            <span class="project-cat-badge">SIH · Top 60</span>
-                            <span class="project-live-dot"><i class="fas fa-circle"></i> LIVE</span>
-                            <iframe src="https://redo-trucks.vercel.app/" loading="lazy" title="ReDo Smart Logistics preview"></iframe>
-                            <div class="thumb-shade"></div>
+                    <article class="work-card span-5 tilt-card" data-cursor="INSPECT" onclick="openCaseStudy('redo')">
+                        <div class="card-sheen"></div>
+                        <div class="work-visual">
+                            <span class="work-badge">SIH · Top 60</span>
+                            <span class="work-live-pill"><i class="fas fa-circle"></i> LIVE</span>
+                            <img src="assets/obj-redo-3d.jpg" alt="3D miniature freight truck for ReDo Smart Logistics" loading="lazy">
                         </div>
-                        <div class="project-content">
-                            <h3>ReDo Smart Logistics</h3>
-                            <p>Smart backhaul logistics platform matching shippers with idle truck capacity across owner and customer workflows.</p>
-                            <div class="project-footer">
-                                <span>Flutter · FastAPI</span>
-                                <span class="project-link-cta">Inspect <i class="fas fa-arrow-right"></i></span>
+                        <div class="work-body">
+                            <h3 class="work-title">ReDo Smart Logistics</h3>
+                            <p class="work-desc">Backhaul freight platform matching shippers with idle trucks across owner and customer portals.</p>
+                            <div class="chip-row">
+                                <span class="chip">Flutter</span>
+                                <span class="chip">FastAPI</span>
+                                <span class="chip">Supabase</span>
+                            </div>
+                            <div class="work-foot">
+                                <span>Team Leader · 2026</span>
+                                <span class="work-open">Case Study <i class="fas fa-arrow-right"></i></span>
                             </div>
                         </div>
                     </article>
 
-                    <!-- FocusAI -->
-                    <article class="card-dark project-card tilt-3d" data-cursor="VIEW" onclick="openProjectModal('focus-ai')">
-                        <div class="card-glare"></div>
-                        <div class="project-thumb">
-                            <span class="project-cat-badge">AI &amp; Vision</span>
-                            <div class="art-scene">
-                                <div class="art-icon-orb"><i class="fas fa-eye"></i></div>
-                                <div class="art-label">YOLO · FOCUS AI</div>
-                            </div>
+                    <!-- FocusAI / Vision -->
+                    <article class="work-card span-5 tilt-card" data-cursor="INSPECT" onclick="openCaseStudy('focus-ai')">
+                        <div class="card-sheen"></div>
+                        <div class="work-visual">
+                            <span class="work-badge">Computer Vision</span>
+                            <img src="assets/obj-ai-3d.jpg" alt="3D optical camera lens and neural cubes for FocusAI" loading="lazy">
                         </div>
-                        <div class="project-content">
-                            <h3>FocusAI / Focus Ninja</h3>
-                            <p>Real-time YOLO phone-distraction detector paired with focus timers, alerts, and daily study analytics.</p>
-                            <div class="project-footer">
-                                <span>Python · OpenCV</span>
-                                <span class="project-link-cta">Inspect <i class="fas fa-arrow-right"></i></span>
+                        <div class="work-body">
+                            <h3 class="work-title">FocusAI &amp; Focus Ninja</h3>
+                            <p class="work-desc">Real-time YOLO phone distraction detection, focus timers, intervention alerts, and daily study analytics.</p>
+                            <div class="chip-row">
+                                <span class="chip">Python</span>
+                                <span class="chip">YOLO</span>
+                                <span class="chip">OpenCV</span>
+                            </div>
+                            <div class="work-foot">
+                                <span>AI Engineering</span>
+                                <span class="work-open">Case Study <i class="fas fa-arrow-right"></i></span>
                             </div>
                         </div>
                     </article>
+
+                    <!-- Interactive Draggable Tech Dock Card -->
+                    <div class="work-card span-7" style="cursor:default; justify-content:space-between; padding: 30px; background: linear-gradient(155deg, #ffffff 0%, #eae4d8 100%);">
+                        <div>
+                            <span class="kicker"><i class="fas fa-hand-pointer"></i> Interactive · Drag Me</span>
+                            <h3 class="work-title" style="font-size: clamp(24px, 2.8vw, 32px); margin-top: 4px;">Pick up &amp; rearrange my core stack.</h3>
+                            <p class="work-desc" style="margin-top: 8px; max-width: 46ch;">Powered by GSAP Draggable inside this porcelain studio card — grab any badge and toss it around.</p>
+                        </div>
+                        <div class="sticker-board" style="margin-top: 22px; min-height: 170px; background: rgba(255,255,255,0.68);">
+                            <span class="studio-sticker cobalt-fill"><i class="fab fa-python"></i> Python</span>
+                            <span class="studio-sticker ink-fill"><i class="fas fa-bolt"></i> FastAPI</span>
+                            <span class="studio-sticker"><i class="fab fa-react"></i> React &amp; Vite</span>
+                            <span class="studio-sticker warm-fill"><i class="fas fa-eye"></i> YOLO Vision</span>
+                            <span class="studio-sticker"><i class="fas fa-mobile-screen"></i> Flutter</span>
+                            <span class="studio-sticker"><i class="fas fa-database"></i> Supabase</span>
+                            <span class="studio-sticker ink-fill"><i class="fas fa-cube"></i> Three.js</span>
+                            <span class="studio-sticker cobalt-fill"><i class="fas fa-wand-magic-sparkles"></i> GSAP 3.15</span>
+                        </div>
+                    </div>
                 </div>
 
-                <div style="text-align:center; margin-top:38px;" data-reveal>
-                    <a href="portfolio.html" class="btn btn-orange magnetic">View Full Portfolio <i class="fas fa-arrow-right"></i></a>
+                <div style="margin-top: 34px; display:flex; justify-content:center;" data-reveal>
+                    <a href="work.html" class="btn btn-ink mag">See All 5 Case Studies <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== CTA BANNER ==================== -->
-        <section class="section">
-            <div class="container">
-                <div class="cta-banner" data-reveal>
+        <!-- ==================== CAPABILITIES ==================== -->
+        <section class="band band-soft">
+            <div class="wrap">
+                <div class="section-head-row" data-reveal>
                     <div>
-                        <h2>Have a project in mind? <span>Let’s build it.</span></h2>
-                        <p>Available for internships, freelance full-stack &amp; AI builds, and early-stage product engineering collaborations.</p>
+                        <span class="kicker"><i class="fas fa-layer-group"></i> Capabilities</span>
+                        <h2 class="section-heading">Full stack, <span class="serif-it">zero friction.</span></h2>
                     </div>
-                    <div style="display:flex; gap:14px; flex-wrap:wrap;">
-                        <a href="contact.html" class="btn btn-orange magnetic">Start a Conversation</a>
-                        <a href="about.html" class="btn btn-outline magnetic">More About Me</a>
+                    <p class="section-lead">From data science models to interactive 3D front-ends, every layer is built with clarity and craft.</p>
+                </div>
+
+                <div class="cap-grid" data-stagger>
+                    <div class="cap-card tilt-card">
+                        <div class="cap-icon"><i class="fas fa-globe"></i></div>
+                        <h3>Marketplaces &amp; Web Apps</h3>
+                        <p>Production web platforms with clean auth, real-time sync, digital menus, and QR-verified booking workflows.</p>
+                    </div>
+                    <div class="cap-card tilt-card">
+                        <div class="cap-icon warm"><i class="fas fa-brain"></i></div>
+                        <h3>AI, Vision &amp; Data Science</h3>
+                        <p>YOLO object detection, CNN image classification, exploratory analysis, and Generative AI integrations.</p>
+                    </div>
+                    <div class="cap-card tilt-card">
+                        <div class="cap-icon"><i class="fas fa-cubes"></i></div>
+                        <h3>3D Motion &amp; Flutter Apps</h3>
+                        <p>Tactile GSAP 3.15 + Three.js web experiences alongside cross-platform Flutter mobile prototypes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CTA SLAB ==================== -->
+        <section class="band">
+            <div class="wrap">
+                <div class="cta-slab" data-reveal>
+                    <div>
+                        <h2>Let’s craft something <span class="serif-it">unforgettable.</span></h2>
+                        <p>Open for software engineering internships, early-stage product builds, and AI collaborations worldwide.</p>
+                    </div>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <a href="contact.html" class="btn btn-cobalt mag">Start a Conversation <i class="fas fa-arrow-right"></i></a>
+                        <a href="about.html" class="btn btn-porcelain mag">Meet the Builder</a>
                     </div>
                 </div>
             </div>
@@ -288,50 +361,62 @@
     </main>
 
     <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <a href="index.html" class="footer-logo">RITIK<span>.</span></a>
-            <nav class="footer-nav" aria-label="Footer navigation">
-                <a href="index.html">Home</a>
-                <a href="services.html">Services</a>
-                <a href="about.html">About me</a>
-                <a href="portfolio.html">Portfolio</a>
-                <a href="contact.html">Contact me</a>
-                <a href="resume.html" target="_blank" rel="noopener">Resume / CV</a>
-            </nav>
-            <div class="footer-socials">
-                <a href="https://github.com/re-etikk" target="_blank" rel="noopener" class="social-circle" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://linkedin.com/in/reetikk" target="_blank" rel="noopener" class="social-circle" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://leetcode.com/u/reetikk/" target="_blank" rel="noopener" class="social-circle" aria-label="LeetCode"><i class="fas fa-code"></i></a>
-                <a href="https://www.geeksforgeeks.org/profile/user_qt6ayqxoq4n" target="_blank" rel="noopener" class="social-circle" aria-label="GeeksforGeeks"><i class="fas fa-laptop-code"></i></a>
+    <footer class="studio-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-wordmark">Ritik Kumar<span class="cobalt">.</span></div>
+                    <p>B.Tech in Information Technology @ JSSATE Noida (2025–2029). Crafting full-stack platforms, marketplaces, and applied AI.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Pages</h5>
+                    <a href="index.html">Home</a>
+                    <a href="work.html">Work</a>
+                    <a href="about.html">About &amp; Skills</a>
+                    <a href="playground.html">3D Lab</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Featured</h5>
+                    <a href="https://www.thali.store/" target="_blank" rel="noopener">Tuffin (thali.store)</a>
+                    <a href="https://redo-trucks.vercel.app/" target="_blank" rel="noopener">ReDo Logistics</a>
+                    <a href="resume.html" target="_blank" rel="noopener">Interactive Resume</a>
+                    <a href="Ritik_Kumar_Resume.pdf" download="Ritik_Kumar_Resume.pdf">Resume PDF</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Connect</h5>
+                    <a href="mailto:ritik45chaurasia@gmail.com">ritik45chaurasia@gmail.com</a>
+                    <a href="tel:+917250171036">+91 7250171036</a>
+                    <a href="https://github.com/re-etikk" target="_blank" rel="noopener">GitHub · @re-etikk</a>
+                    <a href="https://linkedin.com/in/reetikk" target="_blank" rel="noopener">LinkedIn · @reetikk</a>
+                </div>
             </div>
-            <div class="footer-contact-line">
-                <a href="mailto:ritik45chaurasia@gmail.com"><i class="fas fa-envelope"></i> ritik45chaurasia@gmail.com</a>
-                <a href="tel:+917250171036"><i class="fas fa-phone"></i> +91 7250171036</a>
+            <div class="footer-bottom">
+                <span>© 2027 Ritik Kumar · Alabaster 3D Studio</span>
+                <span>Three.js PBR · GSAP 3.15 · Lenis</span>
             </div>
-            <p class="footer-copy">© 2026 Ritik Kumar · B.Tech in Information Technology @ JSSATE Noida · Built with GSAP 3.15</p>
         </div>
     </footer>
 
-    <!-- Project Case Study Modal -->
-    <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <div class="modal-box" id="modalBox">
-            <div class="modal-head">
-                <span id="modalMeta">CASE STUDY</span>
-                <button type="button" class="modal-close" onclick="closeProjectModal()">Close ✕</button>
+    <!-- Case Study Modal -->
+    <div class="modal-scrim" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+        <div class="modal-sheet" id="caseSheet">
+            <div class="modal-bar">
+                <span id="caseMeta">CASE STUDY</span>
+                <button type="button" class="modal-x" onclick="closeCaseStudy()">Close ✕</button>
             </div>
-            <div class="modal-media" id="modalMedia"></div>
-            <div class="modal-body">
-                <div class="modal-story">
-                    <h2 id="modalTitle">Project</h2>
-                    <div id="modalStory"></div>
+            <div class="modal-stage" id="caseStage"></div>
+            <div class="modal-content">
+                <div class="modal-prose">
+                    <h2 id="caseTitle">Project Title</h2>
+                    <div id="caseProse"></div>
                 </div>
                 <div>
-                    <div class="spec-panel">
-                        <div class="spec-panel-head">PROJECT SPECS</div>
-                        <table class="spec-table" id="modalSpecs"></table>
+                    <div class="spec-card">
+                        <div class="spec-head">SYSTEM SPECIFICATIONS</div>
+                        <table class="spec-table" id="caseSpecs"></table>
                     </div>
-                    <div class="modal-actions" id="modalActions"></div>
+                    <div class="modal-cta-row" id="caseLinks"></div>
                 </div>
             </div>
         </div>

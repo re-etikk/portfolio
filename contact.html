@@ -3,221 +3,233 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact Ritik Kumar — Hire for full-stack web development, Flutter apps, AI/ML builds, or software engineering internships.">
-    <meta name="theme-color" content="#121212">
-    <title>Contact Me — Ritik Kumar | Full-Stack &amp; ML/AI Engineer</title>
+    <meta name="description" content="Contact Ritik Kumar — Start a project, hire for full-stack/AI internships, or collaborate on web & mobile products.">
+    <meta name="theme-color" content="#f3efe7">
+    <title>Contact — Ritik Kumar | Let’s Build Together</title>
     <link rel="icon" type="image/png" href="favicon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Lato:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="styles/studio.css">
 
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Flip.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrambleTextPlugin.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollToPlugin.min.js" defer></script>
-    <script src="js/main.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/MorphSVGPlugin.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Draggable.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Observer.min.js" defer></script>
+    <script src="scripts/data.js" defer></script>
+    <script src="scripts/scene3d.js" defer></script>
+    <script src="scripts/engine.js" defer></script>
 </head>
 <body>
-    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
-    <div class="ambient-glow" aria-hidden="true"></div>
-    <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollBar"></div></div>
+    <canvas id="studio-webgl" aria-hidden="true"></canvas>
+    <div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
 
-    <div class="page-curtain" aria-hidden="true">
-        <div class="curtain-panel curtain-orange"></div>
-        <div class="curtain-panel curtain-dark"><div class="curtain-label" id="curtainLabel">CONTACT ME</div></div>
+    <div class="route-curtain" aria-hidden="true">
+        <div class="route-layer route-layer-cobalt"></div>
+        <div class="route-layer route-layer-ink"><div class="route-word" id="routeWord">Get in Touch</div></div>
     </div>
 
-    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-    <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorLabel">OPEN</span></div>
+    <div class="studio-cursor" id="studioCursor" aria-hidden="true"><span id="cursorText">OPEN</span></div>
 
-    <header class="navbar" id="navbar">
-        <div class="container nav-row">
-            <a href="index.html" class="brand-logo">RITIK<span>.</span></a>
-            <ul class="nav-menu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="about.html">About me</a></li>
-                <li><a href="portfolio.html">Portfolio</a></li>
-                <li><a href="contact.html" class="active">Contact me</a></li>
-            </ul>
-            <div class="nav-right">
-                <a href="contact.html" class="btn-nav-hire magnetic">Hire Me</a>
-                <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    <header class="dock-header">
+        <div class="dock-inner">
+            <a href="index.html" class="dock-pill dock-brand"><span class="brand-monogram">RK</span><span>Ritik Kumar</span></a>
+            <nav class="dock-pill dock-nav-wrap" aria-label="Main navigation">
+                <ul class="dock-nav">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="work.html">Work</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="playground.html">3D Lab</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="dock-pill">
+                <span class="dock-status"><span class="live-dot"></span> <span id="istClock">NOIDA · IST</span></span>
+                <a href="contact.html" class="dock-cta mag">Let’s Talk</a>
             </div>
+            <button class="mob-menu-trigger" id="mobOpen" type="button" aria-label="Open navigation"><i class="fas fa-bars"></i></button>
         </div>
     </header>
 
-    <div class="mobile-nav-drawer" id="mobileDrawer" aria-hidden="true">
-        <button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu"><i class="fas fa-times"></i></button>
-        <a href="index.html" class="drawer-link">Home <i class="fas fa-arrow-right"></i></a>
-        <a href="services.html" class="drawer-link">Services <i class="fas fa-arrow-right"></i></a>
-        <a href="about.html" class="drawer-link">About me <i class="fas fa-arrow-right"></i></a>
-        <a href="portfolio.html" class="drawer-link">Portfolio <i class="fas fa-arrow-right"></i></a>
-        <a href="contact.html" class="drawer-link active">Contact me <i class="fas fa-arrow-right"></i></a>
-        <a href="resume.html" target="_blank" rel="noopener" class="btn btn-outline drawer-cta">View Resume / CV</a>
+    <div class="mob-sheet" id="mobSheet" aria-hidden="true">
+        <button class="mob-sheet-close" id="mobClose" type="button" aria-label="Close navigation"><i class="fas fa-times"></i></button>
+        <a href="index.html" class="mob-link">Home <i class="fas fa-arrow-right"></i></a>
+        <a href="work.html" class="mob-link">Work <i class="fas fa-arrow-right"></i></a>
+        <a href="about.html" class="mob-link">About <i class="fas fa-arrow-right"></i></a>
+        <a href="playground.html" class="mob-link">3D Lab <i class="fas fa-arrow-right"></i></a>
+        <a href="contact.html" class="mob-link active">Contact <i class="fas fa-arrow-right"></i></a>
+        <a href="resume.html" target="_blank" rel="noopener" class="mob-link">Resume / CV <i class="fas fa-arrow-up-right-from-square"></i></a>
     </div>
 
     <main>
-        <section class="page-hero">
-            <div class="container">
-                <span class="page-eyebrow" data-hero-fade><i class="fas fa-paper-plane"></i> Get In Touch</span>
-                <h1 class="page-title">Let’s build something <span>extraordinary.</span></h1>
-                <p class="page-lead" data-hero-fade>
-                    Have a web platform, marketplace, AI/ML idea, or internship opportunity? Send a direct message below — it lands straight in my inbox with zero delays.
+        <section class="page-banner">
+            <div class="wrap">
+                <span class="kicker" data-enter><i class="fas fa-paper-plane"></i> Open Channel</span>
+                <h1 class="section-heading" style="max-width:16ch;" data-split>Let’s build something <span class="serif-it">remarkable.</span></h1>
+                <p class="section-lead" style="margin-top:16px;" data-enter>
+                    Drop a note about an internship, product idea, or collaboration. Messages land directly in my inbox with zero delays.
                 </p>
             </div>
         </section>
 
-        <!-- Live Contact Form + Direct Channels -->
-        <section class="section">
-            <div class="container contact-layout">
-                <div class="form-card" data-reveal>
-                    <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 800; margin-bottom: 8px;">Send a Message</h2>
-                    <p style="color: var(--text-body); font-size: 14.5px; margin-bottom: 26px;">Usually replies within 24 hours.</p>
+        <section class="band">
+            <div class="wrap contact-grid">
+                <div class="form-box" data-reveal>
+                    <h2 style="font-size:26px; font-weight:800; letter-spacing:-0.025em; margin-bottom:6px;">Send a message</h2>
+                    <p style="font-size:14.5px; color:var(--ink-2); margin-bottom:24px;">Typical response time: under 24 hours.</p>
 
-                    <form id="contactForm" onsubmit="handleContactSubmit(event)">
-                        <div class="form-row-2">
+                    <form id="studioForm" onsubmit="submitStudioForm(event)">
+                        <div class="row-2">
                             <div class="field">
-                                <label for="senderName">Your Name</label>
-                                <input type="text" id="senderName" name="name" placeholder="Jane Doe" required>
+                                <label for="cName">Your Name</label>
+                                <input type="text" id="cName" name="name" placeholder="Jane Doe" required>
                             </div>
                             <div class="field">
-                                <label for="senderEmail">Email Address</label>
-                                <input type="email" id="senderEmail" name="email" placeholder="jane@company.com" required>
-                            </div>
-                        </div>
-
-                        <div class="form-row-2">
-                            <div class="field">
-                                <label for="senderService">Service / Topic</label>
-                                <select id="senderService" name="service">
-                                    <option value="Full-Stack Web Dev">Full-Stack Web Dev</option>
-                                    <option value="AI / ML & Vision">AI / ML &amp; Vision</option>
-                                    <option value="Marketplace & QR">Marketplace &amp; QR</option>
-                                    <option value="Flutter Mobile App">Flutter Mobile App</option>
-                                    <option value="Internship / Role">Internship / Role</option>
-                                    <option value="Other Project">Other Project</option>
-                                </select>
-                            </div>
-                            <div class="field">
-                                <label for="senderSubject">Subject</label>
-                                <input type="text" id="senderSubject" name="subject" placeholder="Quick project summary" required>
+                                <label for="cEmail">Email Address</label>
+                                <input type="email" id="cEmail" name="email" placeholder="jane@company.com" required>
                             </div>
                         </div>
 
                         <div class="field">
-                            <label for="senderMessage">Project Details</label>
-                            <textarea id="senderMessage" name="message" placeholder="Tell me about your project, goals, or timeline." required></textarea>
+                            <label for="cTopic">Topic</label>
+                            <select id="cTopic" name="topic">
+                                <option value="Full-Stack Web Platform">Full-Stack Web Platform</option>
+                                <option value="AI / ML & Vision">AI / ML &amp; Computer Vision</option>
+                                <option value="Marketplace / QR System">Marketplace / QR System</option>
+                                <option value="Internship / Role">Internship / Full-Time Role</option>
+                                <option value="3D / Motion Portfolio">3D / GSAP Motion Website</option>
+                                <option value="General Hello">Just Saying Hello</option>
+                            </select>
                         </div>
 
-                        <button type="submit" class="btn btn-orange magnetic" id="submitBtn" style="width:100%;">
+                        <div class="field">
+                            <label for="cMessage">Project Brief</label>
+                            <textarea id="cMessage" name="message" placeholder="Tell me what you’re building or hiring for." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-ink mag" id="cSubmit" style="width:100%;">
                             Send Message <i class="fas fa-paper-plane"></i>
                         </button>
 
-                        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+                        <div class="status-banner" id="cStatus" role="status" aria-live="polite"></div>
                     </form>
                 </div>
 
-                <div class="info-card-list" data-stagger-group>
-                    <div class="info-tile tilt-3d">
-                        <div class="info-tile-ic"><i class="fas fa-envelope"></i></div>
-                        <div>
-                            <h4>Email</h4>
+                <div class="contact-cards" data-stagger>
+                    <div class="c-tile">
+                        <div class="c-tile-ic"><i class="fas fa-envelope"></i></div>
+                        <div class="c-tile-body">
+                            <small>Direct Email</small>
                             <a href="mailto:ritik45chaurasia@gmail.com">ritik45chaurasia@gmail.com</a>
-                            <small>Best for internships, freelance projects &amp; collaborations.</small>
                         </div>
+                        <button type="button" class="copy-btn" onclick="copyText('ritik45chaurasia@gmail.com','email')" data-cursor="COPY">Copy</button>
                     </div>
 
-                    <div class="info-tile tilt-3d">
-                        <div class="info-tile-ic"><i class="fas fa-phone"></i></div>
-                        <div>
-                            <h4>Phone</h4>
+                    <div class="c-tile">
+                        <div class="c-tile-ic"><i class="fas fa-phone"></i></div>
+                        <div class="c-tile-body">
+                            <small>Phone / IST</small>
                             <a href="tel:+917250171036">+91 7250171036</a>
-                            <small>Available IST (UTC+5:30) for quick calls.</small>
+                        </div>
+                        <button type="button" class="copy-btn" onclick="copyText('+917250171036','phone')" data-cursor="COPY">Copy</button>
+                    </div>
+
+                    <div class="c-tile">
+                        <div class="c-tile-ic"><i class="fas fa-location-dot"></i></div>
+                        <div class="c-tile-body">
+                            <small>Base Location</small>
+                            <strong>Noida, Uttar Pradesh, India</strong>
                         </div>
                     </div>
 
-                    <div class="info-tile tilt-3d">
-                        <div class="info-tile-ic"><i class="fas fa-location-dot"></i></div>
-                        <div>
-                            <h4>Location</h4>
-                            <p>Noida, Uttar Pradesh, India</p>
-                            <small>B.Tech in Information Technology @ JSSATE · Remote-friendly worldwide.</small>
+                    <div class="c-tile">
+                        <div class="c-tile-ic"><i class="fas fa-file-lines"></i></div>
+                        <div class="c-tile-body">
+                            <small>Curriculum Vitae</small>
+                            <a href="resume.html" target="_blank" rel="noopener">Open Interactive Resume ↗</a>
                         </div>
+                        <a href="Ritik_Kumar_Resume.pdf" download="Ritik_Kumar_Resume.pdf" class="copy-btn">PDF</a>
                     </div>
 
-                    <div class="info-tile tilt-3d">
-                        <div class="info-tile-ic"><i class="fas fa-file-pdf"></i></div>
-                        <div>
-                            <h4>Official Resume</h4>
-                            <a href="resume.html" target="_blank" rel="noopener">View Interactive CV ↗</a>
-                            <small>Or <a href="Ritik_Kumar_Resume.pdf" download="Ritik_Kumar_Resume.pdf" style="color:var(--accent); font-size:13px;">download PDF directly</a>.</small>
-                        </div>
-                    </div>
-
-                    <div class="social-circles" style="margin-bottom:0; padding-top:8px;">
-                        <a href="https://github.com/re-etikk" target="_blank" rel="noopener" class="social-circle" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://linkedin.com/in/reetikk" target="_blank" rel="noopener" class="social-circle" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://leetcode.com/u/reetikk/" target="_blank" rel="noopener" class="social-circle" title="LeetCode" aria-label="LeetCode"><i class="fas fa-code"></i></a>
-                        <a href="https://www.geeksforgeeks.org/profile/user_qt6ayqxoq4n" target="_blank" rel="noopener" class="social-circle" title="GeeksforGeeks" aria-label="GeeksforGeeks"><i class="fas fa-laptop-code"></i></a>
+                    <div class="hero-social-dock" style="margin-top:6px; justify-content:center; width:100%;">
+                        <a href="https://github.com/re-etikk" target="_blank" rel="noopener" class="dock-icon-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/reetikk" target="_blank" rel="noopener" class="dock-icon-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://leetcode.com/u/reetikk/" target="_blank" rel="noopener" class="dock-icon-btn" aria-label="LeetCode"><i class="fas fa-code"></i></a>
+                        <a href="https://www.geeksforgeeks.org/profile/user_qt6ayqxoq4n" target="_blank" rel="noopener" class="dock-icon-btn" aria-label="GeeksforGeeks"><i class="fas fa-laptop-code"></i></a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- FAQ Accordion -->
-        <section class="section section-alt">
-            <div class="container">
-                <div class="sec-head" data-reveal>
-                    <h2>Quick <span>Answers</span></h2>
-                    <p>Common questions before starting a project or internship discussion.</p>
+        <section class="band band-soft">
+            <div class="wrap">
+                <div class="section-head-row" data-reveal>
+                    <div>
+                        <span class="kicker">FAQ</span>
+                        <h2 class="section-heading">Common <span class="serif-it">questions.</span></h2>
+                    </div>
                 </div>
 
-                <div class="faq-list" data-stagger-group>
-                    <div class="faq-item">
-                        <button type="button" class="faq-q">Are you available for internships or freelance builds? <i class="fas fa-plus"></i></button>
-                        <div class="faq-a"><div class="faq-a-inner">Yes! I’m currently pursuing B.Tech in Information Technology at JSSATE Noida (2025–2029) and am open to remote/hybrid software engineering internships, AI/ML collaborations, and select freelance web or app projects.</div></div>
+                <div class="faq-wrap" data-stagger>
+                    <div class="faq-row">
+                        <button type="button" class="faq-trigger">Are you open to internships or freelance projects? <i class="fas fa-plus"></i></button>
+                        <div class="faq-panel"><div class="faq-panel-inner">Yes! I’m pursuing B.Tech in Information Technology at JSSATE Noida (2025–2029) and am open to remote or hybrid internships, AI/ML collaborations, and select full-stack web or app projects.</div></div>
                     </div>
-                    <div class="faq-item">
-                        <button type="button" class="faq-q">What kind of websites and apps do you build? <i class="fas fa-plus"></i></button>
-                        <div class="faq-a"><div class="faq-a-inner">Everything from two-sided marketplaces like <strong>Tuffin (thali.store)</strong> and logistics portals like <strong>ReDo Smart Logistics</strong> to animated GSAP portfolios, cloud dashboards (React/Vite + Firebase/Supabase), FastAPI backends, and Flutter apps.</div></div>
+                    <div class="faq-row">
+                        <button type="button" class="faq-trigger">What have you shipped recently? <i class="fas fa-plus"></i></button>
+                        <div class="faq-panel"><div class="faq-panel-inner">Most recently: <strong>Tuffin (thali.store)</strong> — a daily mess and tiffin marketplace with counter QR check-ins — and <strong>ReDo Smart Logistics</strong> (Top 60 / 132 teams at IIIT Delhi IndustrySolve).</div></div>
                     </div>
-                    <div class="faq-item">
-                        <button type="button" class="faq-q">How fast do you respond to messages? <i class="fas fa-plus"></i></button>
-                        <div class="faq-a"><div class="faq-a-inner">Messages sent through this form go straight to my email, and I typically reply within 24 hours. For urgent discussions, feel free to call or message me on LinkedIn.</div></div>
+                    <div class="faq-row">
+                        <button type="button" class="faq-trigger">How quickly do you reply? <i class="fas fa-plus"></i></button>
+                        <div class="faq-panel"><div class="faq-panel-inner">Usually within 24 hours. Form submissions land directly in my email inbox with instant confirmation.</div></div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="container">
-            <a href="index.html" class="footer-logo">RITIK<span>.</span></a>
-            <nav class="footer-nav" aria-label="Footer navigation">
-                <a href="index.html">Home</a>
-                <a href="services.html">Services</a>
-                <a href="about.html">About me</a>
-                <a href="portfolio.html">Portfolio</a>
-                <a href="contact.html">Contact me</a>
-                <a href="resume.html" target="_blank" rel="noopener">Resume / CV</a>
-            </nav>
-            <div class="footer-socials">
-                <a href="https://github.com/re-etikk" target="_blank" rel="noopener" class="social-circle" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://linkedin.com/in/reetikk" target="_blank" rel="noopener" class="social-circle" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://leetcode.com/u/reetikk/" target="_blank" rel="noopener" class="social-circle" aria-label="LeetCode"><i class="fas fa-code"></i></a>
-                <a href="https://www.geeksforgeeks.org/profile/user_qt6ayqxoq4n" target="_blank" rel="noopener" class="social-circle" aria-label="GeeksforGeeks"><i class="fas fa-laptop-code"></i></a>
+    <footer class="studio-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-wordmark">Ritik Kumar<span class="cobalt">.</span></div>
+                    <p>B.Tech in Information Technology @ JSSATE Noida (2025–2029).</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Pages</h5>
+                    <a href="index.html">Home</a>
+                    <a href="work.html">Work</a>
+                    <a href="about.html">About &amp; Skills</a>
+                    <a href="playground.html">3D Lab</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Featured</h5>
+                    <a href="https://www.thali.store/" target="_blank" rel="noopener">Tuffin (thali.store)</a>
+                    <a href="https://redo-trucks.vercel.app/" target="_blank" rel="noopener">ReDo Logistics</a>
+                    <a href="resume.html" target="_blank" rel="noopener">Interactive Resume</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Connect</h5>
+                    <a href="mailto:ritik45chaurasia@gmail.com">ritik45chaurasia@gmail.com</a>
+                    <a href="tel:+917250171036">+91 7250171036</a>
+                    <a href="https://github.com/re-etikk" target="_blank" rel="noopener">GitHub · @re-etikk</a>
+                </div>
             </div>
-            <div class="footer-contact-line">
-                <a href="mailto:ritik45chaurasia@gmail.com"><i class="fas fa-envelope"></i> ritik45chaurasia@gmail.com</a>
-                <a href="tel:+917250171036"><i class="fas fa-phone"></i> +91 7250171036</a>
+            <div class="footer-bottom">
+                <span>© 2027 Ritik Kumar · Alabaster 3D Studio</span>
+                <span>Three.js PBR · GSAP 3.15 · Lenis</span>
             </div>
-            <p class="footer-copy">© 2026 Ritik Kumar · B.Tech in Information Technology @ JSSATE Noida</p>
         </div>
     </footer>
 </body>
